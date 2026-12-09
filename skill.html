@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Hunt Media Assets Skill — PHListing</title>
+<meta name="description" content="A free, reusable skill file for making Product Hunt launch media for any product: the 240x240 logo, the 1270x760 gallery images and the two launch-day share banners, with the sizes, the rules and the production method.">
+<link rel="canonical" href="https://flytorakib.github.io/phlisting-site/skill.html">
+<meta property="og:site_name" content="PHListing">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://flytorakib.github.io/phlisting-site/skill.html">
+<meta property="og:title" content="Product Hunt Media Assets Skill">
+<meta property="og:description" content="A free, reusable skill file for making Product Hunt launch media for any product: the 240x240 logo, the 1270x760 gallery images and the two launch-day share banners, with the sizes, the rules and the production method.">
+<meta property="og:image" content="https://flytorakib.github.io/phlisting-site/images/hero-16x9-1920x1080.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="The PHListing panel in Chrome, with a readiness checklist and a generated Product Hunt listing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Product Hunt Media Assets Skill">
+<meta name="twitter:description" content="A free, reusable skill file for making Product Hunt launch media for any product: the 240x240 logo, the 1270x760 gallery images and the two launch-day share banners, with the sizes, the rules and the production method.">
+<meta name="twitter:image" content="https://flytorakib.github.io/phlisting-site/images/hero-16x9-1920x1080.png">
+<meta name="twitter:image:alt" content="The PHListing panel in Chrome, with a readiness checklist and a generated Product Hunt listing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23ff6154%22%2F%3E%3Cpath%20d%3D%22M22%2057.2%2050%2032l28%2025.2v17L50%2049%2022%2074.2Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>
+  :root {
+    --bg:#ffffff; --surface:#f6f7f9; --border:#e3e7ee;
+    --text:#111725; --muted:#5b6675; --accent:#ff6154;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0c0e12; --surface:#14171d; --border:#262c37; --text:#e8ebf0; --muted:#98a2b3; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+  .brand a { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+  .brand svg { width: 34px; height: 34px; border-radius: 8px; }
+  .brand span { font-weight: 700; letter-spacing: -.02em; font-size: 18px; }
+  h1 { font-size: 32px; line-height: 1.2; letter-spacing: -.025em; margin: 0 0 18px; }
+  h2 { font-size: 21px; letter-spacing: -.015em; margin: 44px 0 12px; }
+  h3 { font-size: 17px; margin: 28px 0 8px; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; }
+  li { margin: 0 0 7px; }
+  ul.check { list-style: none; padding-left: 0; }
+  ul.check li { padding-left: 28px; position: relative; }
+  ul.check li::before {
+    content: ""; position: absolute; left: 0; top: .45em;
+    width: 15px; height: 15px; border: 1.5px solid var(--border);
+    border-radius: 4px; background: var(--surface);
+  }
+  a { color: var(--accent); }
+  code { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 13.5px; }
+  pre {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; overflow-x: auto; margin: 0 0 20px; font-size: 13px; line-height: 1.6;
+  }
+  pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+  blockquote {
+    margin: 0 0 20px; padding: 14px 18px; background: var(--surface);
+    border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0;
+  }
+  blockquote p:last-child { margin: 0; }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 15px; display: block; overflow-x: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { font-weight: 600; background: var(--surface); }
+  em { color: var(--muted); }
+  .lead { font-size: 18px; color: var(--muted); margin: 0 0 24px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 8px; }
+  .bar a, .bar button {
+    font: inherit; font-size: 14.5px; cursor: pointer;
+    display: inline-block; padding: 9px 16px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); text-decoration: none;
+  }
+  .bar .primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .note { color: var(--muted); font-size: 14px; margin: 0 0 40px; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <a href="index.html">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#ff6154"/><path d="M22 57.2 50 32l28 25.2v17L50 49 22 74.2Z" fill="#fff"/></svg>
+      <span>PHListing</span>
+    </a>
+  </div>
+
+  <h1>Product Hunt Media Assets Skill</h1>
+  <p class="lead">Produce every image a Product Hunt launch of any product needs — the required 240x240 square logo, the 1270x760 gallery images, the video and demo links, and the two social share banners ("launching soon" and "we're live, upvote it") in 16:9, square and vertical. Use when preparing, regenerating or checking Product Hunt launch media, when asked what size a Product Hunt logo, thumbnail, screenshot, gallery image or launch-day share banner has to be, or when a launch needs its screenshots or promo graphics made.</p>
+
+  <div class="bar">
+    <a class="primary" href="product-hunt-media-assets-skill.md" download>Download the skill file</a>
+    <button type="button" id="copy" data-label="Copy the whole skill">Copy the whole skill</button>
+    <a href="index.html">About PHListing</a>
+  </div>
+  <p class="note">Free to use and adapt for any product. Drop the file into
+    <code>~/.claude/skills/</code>, or paste it into whichever AI assistant is making
+    your launch assets.</p>
+
+<p><strong>Reusable workflow for producing the logo, the gallery images, the video and demo links, and the two launch-day share banners — for any product.</strong></p>
+<blockquote><p><strong>Purpose:</strong> media only. This skill covers the pictures: the square logo, the gallery images, the two link fields beside them, and the two social share banners that carry the launch off Product Hunt — <em>launching soon</em> and <em>we're live, upvote it</em>. It does not write the name, tagline, description, launch tags or the maker comment.</p><p><strong>Important:</strong> this is a process, not a template pack. Never carry a headline, a claim, a screenshot, a metric or a brand colour over from another product. Every asset must come from the target product's own shipped interface and its own verified facts.</p></blockquote>
+<hr>
+<h2 id="1-the-specification">1. The specification</h2>
+<p>Verified on <strong>2026-12-09</strong> against Product Hunt's own help article <em>"4. Build your product page"</em> (written 2026-11-01) and against the live submission form's own <code>accept</code> list.</p>
+<table><thead><tr><th>Asset</th><th>Required?</th><th>Size</th><th>Formats</th><th>Max file size</th></tr></thead><tbody><tr><td><strong>Logo</strong></td><td><strong>Required</strong></td><td><strong>240 × 240 px</strong>, square</td><td>JPG, PNG, GIF (animated allowed)</td><td><strong>2 MB</strong></td></tr><tr><td><strong>Gallery images</strong></td><td><strong>At least 1 required</strong>, 3 or more recommended</td><td><strong>1270 × 760 px</strong> (≈ 5:3)</td><td>PNG, JPG, GIF, WebP — <strong>no SVG</strong></td><td>not published; keep each under 2 MB</td></tr><tr><td><strong>Video</strong></td><td>Optional, recommended</td><td>—</td><td>a link (YouTube or Loom)</td><td>—</td></tr><tr><td><strong>Demo</strong></td><td>Optional, recommended</td><td>—</td><td>a link to a clickable walkthrough</td><td>—</td></tr></tbody></table>
+<p>Facts worth knowing before you design anything:</p>
+<ul><li>The logo is what people see <strong>next to your launch on the leaderboard</strong>, at a fraction of 240 px. It is the one image that decides whether anyone clicks.</li><li>An <strong>animated GIF logo only plays on hover</strong>, so its first frame has to work as a still on its own.</li><li>Gallery images must <strong>show the product in use</strong> — Product Hunt says so in as many words: screenshots of the core flow, a before-and-after, or a short GIF of the key moment. A gallery of logo variations is a wasted gallery.</li><li>The <strong>first gallery image is the one that travels</strong> — it is what appears in the link preview when the launch is shared. Make slide 1 stand alone with no other slide beside it. <em>(Observed on live launches, not stated in Product Hunt's help article — check it on the day.)</em></li><li>The launch editor accepts up to <strong>8 gallery images</strong>. <em>(Observed in the editor; not a published number.)</em></li><li>Product Hunt's own "make it stand out" list asks for <strong>3 or more images</strong> and <strong>a video or a demo</strong>. Required gets you live; this gets you read.</li><li>These numbers move. Re-check §11 before a launch you care about.</li><li>The two <strong>social share banners</strong> are not Product Hunt fields and nothing above applies to them. Their sizes and rules are in §6.</li></ul>
+<h3 id="1-1-inputs-this-skill-needs-before-it-can-start">1.1 Inputs this skill needs before it can start</h3>
+<p>Ask for whatever is missing, and do not invent any of it:</p>
+<ol><li>Product name, and the URL people will actually use.</li><li>Where the interface runs — a local dev server, a staging URL, a desktop build, a CLI, or a physical product with photographs.</li><li>Brand colours (hex), the typeface, and the logo source file at the highest resolution available.</li><li>The three true things the product does, in the maker's own words.</li><li>Whether anything in the product is beta, paid, planned or waitlisted.</li><li>Safe demo data: fictional names, fictional companies, fictional numbers.</li><li>Whether light or dark is the product's primary appearance.</li><li>For the share banners: the launch date if it is fixed, the upcoming-page link, and the launch link — or a clear note that one of them does not exist yet, so no banner goes out carrying a dead URL.</li></ol>
+<hr>
+<h2 id="2-operating-principles">2. Operating principles</h2>
+<ol><li><strong>Capture the shipped interface.</strong> Every pixel of product UI in the gallery must come from a real, running build — the one people will get. Never mock up a screen that does not exist, never add a button, a chart or a result the product cannot produce.</li><li><strong>Demo data is fictional and obviously harmless.</strong> No real customer names, no real emails, no API keys, no tokens, no private URLs, no internal hostnames, no real revenue. Seed it deliberately and keep the seed in the repository so every re-run looks the same.</li><li><strong>No claim on an image that is not true in the product.</strong> That includes "#1", "the best", star ratings, user counts, press logos, testimonials and award badges.</li><li><strong>No borrowed marks.</strong> No competitor logos, no Product Hunt logo, cat or wordmark arranged to suggest endorsement, no stock photo you do not have a licence for, no icon set outside its licence.</li><li><strong>One idea per image.</strong> A gallery slide that needs a paragraph has failed.</li><li><strong>Legible at the size it is shown.</strong> The logo gets checked at 40 px, a gallery slide at phone width. Check at those sizes, not at 100%.</li><li><strong>Deterministic production.</strong> Assets come out of a script that can be run again and produce the same files. A hand-edited asset is an asset nobody can rebuild when the UI changes.</li><li><strong>Say what is unverified.</strong> Anything you could not confirm gets labelled <em>Needs confirmation</em> and goes to the maker as a question, not a guess.</li></ol>
+<hr>
+<h2 id="3-the-logo">3. The logo</h2>
+<p><strong>Canvas: 240 × 240 px, square. Export: 24-bit PNG. Budget: under 2 MB (a real one lands near 10 KB).</strong></p>
+<p>Design brief:</p>
+<ul><li>Use the product's actual mark. If there is only a wordmark, build a square lock-up from its first letter or its symbol — do not squash the wordmark into a square.</li><li>Put the mark on an <strong>opaque</strong> tile in a brand colour. A transparent logo disappears against one of the two card backgrounds a reader might have.</li><li>Give the mark <strong>10–15% padding</strong> on all sides so it is not clipped by the rounded corner Product Hunt draws over it.</li><li>Strong contrast, flat shapes, no gradients that turn to mud at 40 px, no thin strokes under 3 px at 240 px.</li><li><strong>No screenshot, no dense text, no tagline, no browser chrome, no fake badge</strong> in the logo.</li></ul>
+<p>Verification, every time:</p>
+<ul><li>Exactly 240 × 240, square, not 239 or 241.</li><li>Downscale a copy to 40 × 40 and look at it. If you cannot tell what it is, it is not finished.</li><li>View it on <code>#ffffff</code> and on <code>#0c0e12</code>.</li><li>If animated: the first frame alone has to read, because that is the frame almost everyone sees.</li></ul>
+<hr>
+<h2 id="4-the-gallery">4. The gallery</h2>
+<p><strong>Canvas: 1270 × 760 px each. Aim for 5 or 6 images. Order matters.</strong></p>
+<p>A gallery is a sequence, not an album. Each slide earns the next one.</p>
+<table><thead><tr><th>#</th><th>Slide</th><th>What it carries</th></tr></thead><tbody><tr><td>1</td><td><strong>The hook</strong></td><td>What this is, in one line, over the one screen that proves it. This is also the social preview — it must stand alone.</td></tr><tr><td>2</td><td><strong>The core flow</strong></td><td>The main job, mid-action. The real screen where the work happens.</td></tr><tr><td>3</td><td><strong>The payoff</strong></td><td>The finished result the product produces. The after, not the before.</td></tr><tr><td>4</td><td><strong>The difference</strong></td><td>The one thing competitors do not do — shown, not asserted.</td></tr><tr><td>5</td><td><strong>Control and trust</strong></td><td>Settings, keys, privacy, where the data lives, what the user approves.</td></tr><tr><td>6</td><td><strong>How to start</strong></td><td>What is needed to use it, and what it costs, truthfully.</td></tr></tbody></table>
+<p>Drop slides rather than pad: 4 strong slides beat 8 with filler. If a slide cannot be made from a real screen, cut it.</p>
+<h3 id="4-1-rules-for-every-slide">4.1 Rules for every slide</h3>
+<ul><li>Headline: <strong>7 words or fewer</strong>, sentence case, no full stop.</li><li>Supporting line: <strong>15 words or fewer</strong>, one line. Optional.</li><li>Smallest type on the slide: <strong>28 px</strong> at 1270 × 760. Below that it is gone on a phone.</li><li><strong>64 px safe margin</strong> on all four sides. Nothing meaningful inside it.</li><li>One background treatment, one type scale, one accent colour across the whole set. A gallery that changes style per slide reads as borrowed.</li><li>Product UI goes in at its <strong>real aspect ratio</strong>. Never stretch, rotate, skew or blur a screenshot to fill a gap.</li><li>No arrows, circles or callouts unless one is doing real explanatory work.</li><li>Every slide readable in light and dark surroundings — the image is fixed, the page around it is not.</li></ul>
+<h3 id="4-2-geometry-for-a-1270-760-slide">4.2 Geometry for a 1270 × 760 slide</h3>
+<p>A set of numbers that works, if you need somewhere to start:</p>
+<table><thead><tr><th>Element</th><th>Value</th></tr></thead><tbody><tr><td>Canvas</td><td>1270 × 760 px</td></tr><tr><td>Capture and compose at</td><td>2540 × 1520 px, then downscale (device scale factor 2)</td></tr><tr><td>Safe margin</td><td>64 px</td></tr><tr><td>Headline</td><td>56 px / 1.1, weight 700, letter-spacing −0.02em</td></tr><tr><td>Supporting line</td><td>28 px / 1.45, muted colour</td></tr><tr><td>Gap, headline block to UI panel</td><td>40 px</td></tr><tr><td>UI panel</td><td>max 1142 px wide, corner radius 14 px, 1 px border, soft shadow</td></tr><tr><td>Panel offset</td><td>bleed the panel off one edge instead of shrinking it, when the UI is dense</td></tr></tbody></table>
+<hr>
+<h2 id="5-how-to-actually-produce-them">5. How to actually produce them</h2>
+<p>Compose the slides <strong>in HTML and CSS at the exact pixel size and screenshot them with a headless browser</strong>. No image editor, no manual export, and the whole set rebuilds in seconds when the UI changes.</p>
+<ol><li><strong>Seed the product</strong> with the fictional demo data, through its normal interface or a fixtures file. Commit the seed.</li><li><strong>Capture the real screens</strong> with Playwright at a fixed viewport and <code>deviceScaleFactor: 2</code>, one PNG per screen, into a temp folder.</li><li><strong>Compose each slide</strong> as a small HTML page: background, headline, supporting line, and the captured screen inside the panel. Pull colours and type from the product's own design tokens so the slides and the product cannot argue.</li><li><strong>Screenshot the composition</strong> at exactly 1270 × 760 (clip to the element, not the viewport).</li><li><strong>Render the logo</strong> the same way, at 240 × 240.</li><li><strong>Verify every file</strong> with a script, not with your eyes: dimensions, format, byte size, and that nothing is 0 bytes.</li><li><strong>Write the manifest</strong> — one table of file, what it shows, which field it goes in, and what was verified.</li></ol>
+<p>A starting point for steps 2 and 4:</p>
+<pre data-lang="js"><code>// node assets.js  —  produces every launch asset into ./assets
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+
+const OUT = 'assets';
+const SCREENS = [
+  { file: 'app-main.png',     url: 'http://localhost:3000/' },
+  { file: 'app-settings.png', url: 'http://localhost:3000/settings' },
+];
+
+fs.mkdirSync(OUT, { recursive: true });
+const browser = await chromium.launch();
+
+// 1. Real UI, captured at 2x so it survives the downscale.
+const page = await browser.newPage({
+  viewport: { width: 1280, height: 800 },
+  deviceScaleFactor: 2,
+});
+for (const s of SCREENS) {
+  await page.goto(s.url, { waitUntil: 'networkidle' });
+  await page.screenshot({ path: `${OUT}/${s.file}` });
+}
+
+// 2. Compose a 1270x760 slide around one of those captures.
+const slide = (headline, sub, shot) =&gt; `
+  &lt;div id="slide" style="
+    width:1270px; height:760px; box-sizing:border-box; padding:64px;
+    display:flex; flex-direction:column; gap:40px; overflow:hidden;
+    background:#f6f7f9; color:#111725;
+    font:16px/1.5 ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;"&gt;
+    &lt;div&gt;
+      &lt;div style="font-size:56px; line-height:1.1; font-weight:700; letter-spacing:-.02em"&gt;${headline}&lt;/div&gt;
+      &lt;div style="font-size:28px; line-height:1.45; color:#5b6675; margin-top:12px"&gt;${sub}&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;img src="${shot}" style="
+      width:1142px; border:1px solid #e3e7ee; border-radius:14px;
+      box-shadow:0 18px 44px rgba(17,23,37,.14)"&gt;
+  &lt;/div&gt;`;
+
+const compose = await browser.newPage({ viewport: { width: 1270, height: 760 } });
+await compose.setContent(slide('Your headline here', 'One supporting line, fifteen words at most.', `file://${process.cwd()}/${OUT}/app-main.png`));
+await compose.locator('#slide').screenshot({ path: `${OUT}/gallery-01-hook-1270x760.png` });
+
+await browser.close();</code></pre>
+<p>Keep the same script honest about its output — re-running it must overwrite the same filenames, never accumulate <code>final-v3-new.png</code>.</p>
+<h3 id="5-1-filenames-to-deliver">5.1 Filenames to deliver</h3>
+<pre><code>assets/
+  logo-240x240.png
+  gallery-01-hook-1270x760.png
+  gallery-02-core-flow-1270x760.png
+  gallery-03-payoff-1270x760.png
+  gallery-04-difference-1270x760.png
+  gallery-05-control-1270x760.png
+  gallery-06-start-1270x760.png
+  social-coming-soon-16x9.png
+  social-coming-soon-1x1.png
+  social-live-16x9.png
+  social-live-1x1.png
+  MEDIA-MANIFEST.md</code></pre>
+<p>The number prefix is the upload order, and the upload order is the story order. Do not shuffle them at the last minute. The <code>social-*</code> files are the share banners from §6; add <code>-9x16</code> versions of either when the launch needs stories.</p>
+<hr>
+<h2 id="6-the-two-social-share-banners">6. The two social share banners</h2>
+<p>Two pictures that are not Product Hunt fields and are never uploaded to the launch page: one before the day, one on the day. They go on X, LinkedIn, Instagram, Slack, Discord and in email, and they are what most people will actually see.</p>
+<table><thead><tr><th>Banner</th><th>When it posts</th><th>Its one job</th></tr></thead><tbody><tr><td><strong>A — Coming soon</strong></td><td>the week before, up to launch eve</td><td>make people want to be told the moment it is live</td></tr><tr><td><strong>B — We are live</strong></td><td>launch morning, re-shared through the day</td><td>make the upvote the obvious next click</td></tr></tbody></table>
+<h3 id="6-1-sizes">6.1 Sizes</h3>
+<table><thead><tr><th>Shape</th><th>Pixels</th><th>Where it goes</th><th>Required?</th></tr></thead><tbody><tr><td><strong>16:9 master</strong></td><td><strong>1600 × 900</strong></td><td>X, LinkedIn, Slack, Discord, email, blog</td><td><strong>Yes — both banners</strong></td></tr><tr><td>Link preview</td><td>1200 × 630</td><td><code>og:image</code> / <code>twitter:image</code> on your own page</td><td>If the banner is also the link preview</td></tr><tr><td>Square</td><td>1080 × 1080</td><td>Instagram and LinkedIn feed</td><td>Optional</td></tr><tr><td>Vertical</td><td>1080 × 1920</td><td>Stories, Reels, Shorts</td><td>Optional</td></tr></tbody></table>
+<ul><li>Export PNG. JPG at quality 90 only if a file has to come under 1 MB.</li><li>Lay out the 16:9 first, then <strong>re-lay</strong> the other shapes. Never crop one shape out of another: the type ends up the wrong size and the screenshot gets sliced in half.</li><li>Keep everything that matters inside the <strong>centre 1200 × 628</strong> of the 16:9 master. Timelines crop the edges, and some apps drop an avatar over the bottom-left corner.</li></ul>
+<h3 id="6-2-what-goes-on-each-one">6.2 What goes on each one</h3>
+<p>Bold, modern, and almost empty. One sentence, one image, one ask. If a reader has to work out what they are looking at, the banner has failed.</p>
+<p><strong>Banner A — coming soon</strong></p>
+<ul><li>The product icon — the same mark as the 240 × 240 logo, set large.</li><li>The product name, big.</li><li><strong>Launching soon on Product Hunt</strong>, and the date if it is fixed.</li><li>One line of what the product does. Seven words or fewer.</li><li>One screenshot, bled off the right or bottom edge. Straight, never tilted.</li><li>Optional: <em>Get notified</em>, with the short link to the upcoming page.</li><li>Nothing else. No feature list, no team photo, no logos of the tools you built it with, no countdown clock that will be wrong by the time it is seen.</li></ul>
+<p><strong>Banner B — we are live</strong></p>
+<ul><li><strong>We're live on Product Hunt</strong> as the headline, in the heaviest weight on the image.</li><li>The product name and the same one-line promise as banner A.</li><li>The ask, said plainly: <strong>Upvote it</strong>, with the short launch link beneath.</li><li>The same icon and the same screenshot treatment as A, so the two read as a pair rather than as two designs.</li><li>A Product Hunt badge only if it is <strong>the official one from your own launch page, used unmodified</strong>. Never draw your own.</li></ul>
+<p>Claim "#1 Product of the Day" only once you have actually won it, and then on a third banner — not on this one, written in advance and hoping.</p>
+<h3 id="6-3-the-look">6.3 The look</h3>
+<p>A clean Product Hunt theme, used with restraint:</p>
+<table><thead><tr><th>Role</th><th>Colour</th></tr></thead><tbody><tr><td>Accent — <strong>one</strong> element only</td><td><strong>#FF6154</strong> (Product Hunt orange)</td></tr><tr><td>Ink, headline</td><td><strong>#21293C</strong></td></tr><tr><td>Canvas</td><td><strong>#FFFFFF</strong>, or <strong>#F6F7F9</strong> for a softer card</td></tr><tr><td>Dark variant</td><td>canvas <strong>#0C0E12</strong>, ink <strong>#E8EBF0</strong></td></tr></tbody></table>
+<p><em>(These are the values this repository's own site uses for a Product Hunt theme. If an exact brand match matters, take the current colours from Product Hunt's own brand page rather than from here.)</em></p>
+<ul><li>Orange is the accent, never the background. <strong>One</strong> orange thing per banner: the badge, the button, or the underline — not all three.</li><li>One typeface, two weights: headline at 700, everything else at 400.</li><li>Both banners share one layout. Only the headline, the ask and the badge change between them.</li><li>No gradient mesh, no drop shadow on type, no emoji in the headline, no confetti, no stock rocket.</li></ul>
+<p>Geometry for the 1600 × 900 master:</p>
+<table><thead><tr><th>Element</th><th>Value</th></tr></thead><tbody><tr><td>Safe margin</td><td>80 px</td></tr><tr><td>Headline</td><td>84 px / 1.05, weight 700, letter-spacing −0.03em</td></tr><tr><td>Supporting line</td><td>34 px / 1.4, muted</td></tr><tr><td>Product icon</td><td>96 × 96 px, corner radius 22</td></tr><tr><td>Ask or link line</td><td>30 px, weight 600</td></tr><tr><td>Screenshot panel</td><td>820–900 px wide, radius 16, 1 px border, soft shadow, bled off one edge</td></tr></tbody></table>
+<p>For the 1:1 and 9:16 versions: stack it — icon and headline on top, the screenshot below, the ask last. Headline 72 px at 1080 × 1080, 80 px at 1080 × 1920.</p>
+<h3 id="6-4-producing-them">6.4 Producing them</h3>
+<p>Same method as §5 — one HTML template, composed at the exact pixel size and screenshotted by the element, so the whole set rebuilds from one command:</p>
+<pre data-lang="js"><code>const SHAPES = [
+  { name: '16x9', w: 1600, h: 900 },
+  { name: '1x1',  w: 1080, h: 1080 },
+  { name: '9x16', w: 1080, h: 1920 },
+];
+
+for (const kind of ['coming-soon', 'live']) {
+  for (const shape of SHAPES) {
+    const page = await browser.newPage({ viewport: { width: shape.w, height: shape.h } });
+    await page.setContent(banner(kind, shape));   // one template, three layouts
+    await page.locator('#banner').screenshot({ path: `${OUT}/social-${kind}-${shape.name}.png` });
+    await page.close();
+  }
+}</code></pre>
+<hr>
+<h2 id="7-video-and-demo">7. Video and demo</h2>
+<p>Both are optional and both move a launch more than a sixth gallery slide.</p>
+<ul><li><strong>Video</strong> — a link, not an upload. 30 to 90 seconds, the product doing the thing in the first 10. A clean screen recording with a human voice beats a produced trailer. No intro bumper. Captions, because most people watch it muted.</li><li><strong>Demo</strong> — a link to a clickable walkthrough, so someone can try the interface without signing up.</li></ul>
+<p>Check both links in a signed-out, cookie-free window before launch day. A video set to Unlisted is fine; one set to Private is a dead field.</p>
+<hr>
+<h2 id="8-quality-control-before-anything-is-uploaded">8. Quality control, before anything is uploaded</h2>
+<p>Dimensions and files</p>
+<ul class="check"><li>Logo is exactly 240 × 240, square, under 2 MB, JPG/PNG/GIF.</li><li>Every gallery image is exactly 1270 × 760.</li><li>No SVG anywhere. No PDF. No 0-byte or truncated file.</li><li>At least 1 gallery image, 3 or more if you want the strong page.</li><li>8 gallery images or fewer.</li><li>Both share banners exist at 1600 × 900, plus any extra shape you promised, each laid out rather than cropped from another.</li></ul>
+<p>Content</p>
+<ul class="check"><li>Every screen is from the shipped build, at its true aspect ratio.</li><li>Every claim on every image is true of the product today.</li><li>Beta, paid or planned features are labelled as such.</li><li>No real personal data, customer data, email addresses, API keys, tokens or internal URLs in any capture.</li><li>No competitor marks, no borrowed stock art, no invented badges or ratings. Any Product Hunt badge is the official one, unmodified, and no award is claimed that has not been won.</li><li>Slide 1 makes sense entirely on its own.</li><li>The two banners read as a pair: one layout, one type scale, one accent — only the headline and the ask differ.</li><li>The live banner's link opens the launch page in a signed-out window, and the coming-soon banner carries no link that is still a 404.</li></ul>
+<p>Legibility</p>
+<ul class="check"><li>Logo still readable at 40 × 40, on white and on near-black.</li><li>Smallest type on any slide is 28 px or larger.</li><li>Every slide checked at phone width, not only at full size.</li><li>Banner headlines readable in a phone timeline, around 380 px wide, and nothing that matters sits outside the centre 1200 × 628.</li><li>Spelling and the product's own capitalisation checked on every image.</li></ul>
+<p>Rebuildability</p>
+<ul class="check"><li>One command regenerates every asset.</li><li>Demo-data seed is committed.</li><li><code>MEDIA-MANIFEST.md</code> lists each file, what it shows and where it goes.</li></ul>
+<hr>
+<h2 id="9-where-each-file-goes-in-the-launch-editor">9. Where each file goes in the launch editor</h2>
+<table><thead><tr><th>Field in the editor</th><th>File</th></tr></thead><tbody><tr><td><strong>Logo</strong> box, next to the product name</td><td><code>logo-240x240.png</code></td></tr><tr><td><strong>Add images</strong> (launch media)</td><td><code>gallery-01…</code> through <code>gallery-06…</code>, <strong>in that order</strong></td></tr><tr><td><strong>Add video</strong></td><td>the video link</td></tr><tr><td><strong>Add demo</strong></td><td>the demo link</td></tr><tr><td><em>(nowhere — they are for posting)</em></td><td><code>social-coming-soon-*</code>, <code>social-live-*</code></td></tr></tbody></table>
+<p>Product Hunt will not let a launch be scheduled until the logo and at least one gallery image are in place, along with the name, tagline, description, launch tags and your maker/hunter role.</p>
+<p>If you are uploading through automation rather than by hand: in the live form both uploaders are unnamed <code>input[type="file"]</code> elements, and the only thing separating them is <code>multiple</code> — the gallery input has it, the logo input does not. Match on that, set the files on the input directly, and never click the upload area: the whole region sits under an invisible file input and a click opens a native file dialog that blocks the page.</p>
+<hr>
+<h2 id="10-what-this-skill-will-not-do">10. What this skill will not do</h2>
+<ul><li>Invent a feature, a screen, a metric, a rating or a testimonial.</li><li>Reuse another product's assets, headlines or screenshots.</li><li>Dress a mock-up as a real interface.</li><li>Put a competitor's mark into an asset, or arrange Product Hunt's branding to suggest an endorsement, a ranking or an award that was not given. The official badge from your own launch page, used unmodified on a share banner, is the one legitimate use.</li><li>Claim an asset was verified when it was not.</li></ul>
+<hr>
+<h2 id="11-re-check-these-before-a-launch-you-care-about">11. Re-check these before a launch you care about</h2>
+<p>Product Hunt changes the editor and these numbers with it. Before trusting the table in §1, open:</p>
+<ul><li>Product Hunt Help Center, <em>Launch Guide</em> → <strong>"4. Build your product page"</strong> — the logo and gallery sizes, the required list and the "make it stand out" list come from here.</li><li>The <strong>live submission editor itself</strong> — the one source that cannot be out of date. The uploader's own <code>accept</code> attribute is the real format list.</li></ul>
+<p>Then change §1, change the date on it, and say in your handover which numbers you confirmed and when.</p>
+
+  <footer>
+    <a href="index.html">PHListing</a> · <a href="privacy.html">Privacy policy</a> ·
+    <a href="https://github.com/FlyToRakib/phlisting-site/issues">Support</a><br>
+    PHListing is an independent tool and is not affiliated with or endorsed by Product Hunt.
+  </footer>
+</div>
+
+<textarea id="src" hidden>---
+name: product-hunt-media-assets
+description: Produce every image a Product Hunt launch of any product needs — the required 240x240 square logo, the 1270x760 gallery images, the video and demo links, and the two social share banners ("launching soon" and "we're live, upvote it") in 16:9, square and vertical. Use when preparing, regenerating or checking Product Hunt launch media, when asked what size a Product Hunt logo, thumbnail, screenshot, gallery image or launch-day share banner has to be, or when a launch needs its screenshots or promo graphics made.
+---
+
+# Product Hunt Media Assets Skill
+
+**Reusable workflow for producing the logo, the gallery images, the video
+and demo links, and the two launch-day share banners — for any product.**
+
+&gt; **Purpose:** media only. This skill covers the pictures: the square logo,
+&gt; the gallery images, the two link fields beside them, and the two social
+&gt; share banners that carry the launch off Product Hunt — *launching soon*
+&gt; and *we're live, upvote it*. It does not write the name, tagline,
+&gt; description, launch tags or the maker comment.
+&gt;
+&gt; **Important:** this is a process, not a template pack. Never carry a
+&gt; headline, a claim, a screenshot, a metric or a brand colour over from
+&gt; another product. Every asset must come from the target product's own
+&gt; shipped interface and its own verified facts.
+
+---
+
+## 1. The specification
+
+Verified on **2026-12-09** against Product Hunt's own help article
+*"4. Build your product page"* (written 2026-11-01) and against the live
+submission form's own `accept` list.
+
+| Asset | Required? | Size | Formats | Max file size |
+|---|---|---|---|---|
+| **Logo** | **Required** | **240 × 240 px**, square | JPG, PNG, GIF (animated allowed) | **2 MB** |
+| **Gallery images** | **At least 1 required**, 3 or more recommended | **1270 × 760 px** (≈ 5:3) | PNG, JPG, GIF, WebP — **no SVG** | not published; keep each under 2 MB |
+| **Video** | Optional, recommended | — | a link (YouTube or Loom) | — |
+| **Demo** | Optional, recommended | — | a link to a clickable walkthrough | — |
+
+Facts worth knowing before you design anything:
+
+- The logo is what people see **next to your launch on the leaderboard**, at
+  a fraction of 240 px. It is the one image that decides whether anyone
+  clicks.
+- An **animated GIF logo only plays on hover**, so its first frame has to
+  work as a still on its own.
+- Gallery images must **show the product in use** — Product Hunt says so in
+  as many words: screenshots of the core flow, a before-and-after, or a
+  short GIF of the key moment. A gallery of logo variations is a wasted
+  gallery.
+- The **first gallery image is the one that travels** — it is what appears
+  in the link preview when the launch is shared. Make slide 1 stand alone
+  with no other slide beside it. *(Observed on live launches, not stated in
+  Product Hunt's help article — check it on the day.)*
+- The launch editor accepts up to **8 gallery images**. *(Observed in the
+  editor; not a published number.)*
+- Product Hunt's own "make it stand out" list asks for **3 or more images**
+  and **a video or a demo**. Required gets you live; this gets you read.
+- These numbers move. Re-check §11 before a launch you care about.
+- The two **social share banners** are not Product Hunt fields and nothing
+  above applies to them. Their sizes and rules are in §6.
+
+### 1.1 Inputs this skill needs before it can start
+
+Ask for whatever is missing, and do not invent any of it:
+
+1. Product name, and the URL people will actually use.
+2. Where the interface runs — a local dev server, a staging URL, a desktop
+   build, a CLI, or a physical product with photographs.
+3. Brand colours (hex), the typeface, and the logo source file at the
+   highest resolution available.
+4. The three true things the product does, in the maker's own words.
+5. Whether anything in the product is beta, paid, planned or waitlisted.
+6. Safe demo data: fictional names, fictional companies, fictional numbers.
+7. Whether light or dark is the product's primary appearance.
+8. For the share banners: the launch date if it is fixed, the upcoming-page
+   link, and the launch link — or a clear note that one of them does not
+   exist yet, so no banner goes out carrying a dead URL.
+
+---
+
+## 2. Operating principles
+
+1. **Capture the shipped interface.** Every pixel of product UI in the
+   gallery must come from a real, running build — the one people will get.
+   Never mock up a screen that does not exist, never add a button, a chart
+   or a result the product cannot produce.
+2. **Demo data is fictional and obviously harmless.** No real customer
+   names, no real emails, no API keys, no tokens, no private URLs, no
+   internal hostnames, no real revenue. Seed it deliberately and keep the
+   seed in the repository so every re-run looks the same.
+3. **No claim on an image that is not true in the product.** That includes
+   "#1", "the best", star ratings, user counts, press logos, testimonials
+   and award badges.
+4. **No borrowed marks.** No competitor logos, no Product Hunt logo, cat or
+   wordmark arranged to suggest endorsement, no stock photo you do not have
+   a licence for, no icon set outside its licence.
+5. **One idea per image.** A gallery slide that needs a paragraph has
+   failed.
+6. **Legible at the size it is shown.** The logo gets checked at 40 px, a
+   gallery slide at phone width. Check at those sizes, not at 100%.
+7. **Deterministic production.** Assets come out of a script that can be
+   run again and produce the same files. A hand-edited asset is an asset
+   nobody can rebuild when the UI changes.
+8. **Say what is unverified.** Anything you could not confirm gets labelled
+   *Needs confirmation* and goes to the maker as a question, not a guess.
+
+---
+
+## 3. The logo
+
+**Canvas: 240 × 240 px, square. Export: 24-bit PNG. Budget: under 2 MB
+(a real one lands near 10 KB).**
+
+Design brief:
+
+- Use the product's actual mark. If there is only a wordmark, build a
+  square lock-up from its first letter or its symbol — do not squash the
+  wordmark into a square.
+- Put the mark on an **opaque** tile in a brand colour. A transparent logo
+  disappears against one of the two card backgrounds a reader might have.
+- Give the mark **10–15% padding** on all sides so it is not clipped by the
+  rounded corner Product Hunt draws over it.
+- Strong contrast, flat shapes, no gradients that turn to mud at 40 px, no
+  thin strokes under 3 px at 240 px.
+- **No screenshot, no dense text, no tagline, no browser chrome, no fake
+  badge** in the logo.
+
+Verification, every time:
+
+- Exactly 240 × 240, square, not 239 or 241.
+- Downscale a copy to 40 × 40 and look at it. If you cannot tell what it
+  is, it is not finished.
+- View it on `#ffffff` and on `#0c0e12`.
+- If animated: the first frame alone has to read, because that is the frame
+  almost everyone sees.
+
+---
+
+## 4. The gallery
+
+**Canvas: 1270 × 760 px each. Aim for 5 or 6 images. Order matters.**
+
+A gallery is a sequence, not an album. Each slide earns the next one.
+
+| # | Slide | What it carries |
+|---|---|---|
+| 1 | **The hook** | What this is, in one line, over the one screen that proves it. This is also the social preview — it must stand alone. |
+| 2 | **The core flow** | The main job, mid-action. The real screen where the work happens. |
+| 3 | **The payoff** | The finished result the product produces. The after, not the before. |
+| 4 | **The difference** | The one thing competitors do not do — shown, not asserted. |
+| 5 | **Control and trust** | Settings, keys, privacy, where the data lives, what the user approves. |
+| 6 | **How to start** | What is needed to use it, and what it costs, truthfully. |
+
+Drop slides rather than pad: 4 strong slides beat 8 with filler. If a slide
+cannot be made from a real screen, cut it.
+
+### 4.1 Rules for every slide
+
+- Headline: **7 words or fewer**, sentence case, no full stop.
+- Supporting line: **15 words or fewer**, one line. Optional.
+- Smallest type on the slide: **28 px** at 1270 × 760. Below that it is
+  gone on a phone.
+- **64 px safe margin** on all four sides. Nothing meaningful inside it.
+- One background treatment, one type scale, one accent colour across the
+  whole set. A gallery that changes style per slide reads as borrowed.
+- Product UI goes in at its **real aspect ratio**. Never stretch, rotate,
+  skew or blur a screenshot to fill a gap.
+- No arrows, circles or callouts unless one is doing real explanatory work.
+- Every slide readable in light and dark surroundings — the image is fixed,
+  the page around it is not.
+
+### 4.2 Geometry for a 1270 × 760 slide
+
+A set of numbers that works, if you need somewhere to start:
+
+| Element | Value |
+|---|---|
+| Canvas | 1270 × 760 px |
+| Capture and compose at | 2540 × 1520 px, then downscale (device scale factor 2) |
+| Safe margin | 64 px |
+| Headline | 56 px / 1.1, weight 700, letter-spacing −0.02em |
+| Supporting line | 28 px / 1.45, muted colour |
+| Gap, headline block to UI panel | 40 px |
+| UI panel | max 1142 px wide, corner radius 14 px, 1 px border, soft shadow |
+| Panel offset | bleed the panel off one edge instead of shrinking it, when the UI is dense |
+
+---
+
+## 5. How to actually produce them
+
+Compose the slides **in HTML and CSS at the exact pixel size and screenshot
+them with a headless browser**. No image editor, no manual export, and the
+whole set rebuilds in seconds when the UI changes.
+
+1. **Seed the product** with the fictional demo data, through its normal
+   interface or a fixtures file. Commit the seed.
+2. **Capture the real screens** with Playwright at a fixed viewport and
+   `deviceScaleFactor: 2`, one PNG per screen, into a temp folder.
+3. **Compose each slide** as a small HTML page: background, headline,
+   supporting line, and the captured screen inside the panel. Pull colours
+   and type from the product's own design tokens so the slides and the
+   product cannot argue.
+4. **Screenshot the composition** at exactly 1270 × 760 (clip to the
+   element, not the viewport).
+5. **Render the logo** the same way, at 240 × 240.
+6. **Verify every file** with a script, not with your eyes: dimensions,
+   format, byte size, and that nothing is 0 bytes.
+7. **Write the manifest** — one table of file, what it shows, which field
+   it goes in, and what was verified.
+
+A starting point for steps 2 and 4:
+
+```js
+// node assets.js  —  produces every launch asset into ./assets
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+
+const OUT = 'assets';
+const SCREENS = [
+  { file: 'app-main.png',     url: 'http://localhost:3000/' },
+  { file: 'app-settings.png', url: 'http://localhost:3000/settings' },
+];
+
+fs.mkdirSync(OUT, { recursive: true });
+const browser = await chromium.launch();
+
+// 1. Real UI, captured at 2x so it survives the downscale.
+const page = await browser.newPage({
+  viewport: { width: 1280, height: 800 },
+  deviceScaleFactor: 2,
+});
+for (const s of SCREENS) {
+  await page.goto(s.url, { waitUntil: 'networkidle' });
+  await page.screenshot({ path: `${OUT}/${s.file}` });
+}
+
+// 2. Compose a 1270x760 slide around one of those captures.
+const slide = (headline, sub, shot) =&gt; `
+  &lt;div id="slide" style="
+    width:1270px; height:760px; box-sizing:border-box; padding:64px;
+    display:flex; flex-direction:column; gap:40px; overflow:hidden;
+    background:#f6f7f9; color:#111725;
+    font:16px/1.5 ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;"&gt;
+    &lt;div&gt;
+      &lt;div style="font-size:56px; line-height:1.1; font-weight:700; letter-spacing:-.02em"&gt;${headline}&lt;/div&gt;
+      &lt;div style="font-size:28px; line-height:1.45; color:#5b6675; margin-top:12px"&gt;${sub}&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;img src="${shot}" style="
+      width:1142px; border:1px solid #e3e7ee; border-radius:14px;
+      box-shadow:0 18px 44px rgba(17,23,37,.14)"&gt;
+  &lt;/div&gt;`;
+
+const compose = await browser.newPage({ viewport: { width: 1270, height: 760 } });
+await compose.setContent(slide('Your headline here', 'One supporting line, fifteen words at most.', `file://${process.cwd()}/${OUT}/app-main.png`));
+await compose.locator('#slide').screenshot({ path: `${OUT}/gallery-01-hook-1270x760.png` });
+
+await browser.close();
+```
+
+Keep the same script honest about its output — re-running it must overwrite
+the same filenames, never accumulate `final-v3-new.png`.
+
+### 5.1 Filenames to deliver
+
+```
+assets/
+  logo-240x240.png
+  gallery-01-hook-1270x760.png
+  gallery-02-core-flow-1270x760.png
+  gallery-03-payoff-1270x760.png
+  gallery-04-difference-1270x760.png
+  gallery-05-control-1270x760.png
+  gallery-06-start-1270x760.png
+  social-coming-soon-16x9.png
+  social-coming-soon-1x1.png
+  social-live-16x9.png
+  social-live-1x1.png
+  MEDIA-MANIFEST.md
+```
+
+The number prefix is the upload order, and the upload order is the story
+order. Do not shuffle them at the last minute. The `social-*` files are the
+share banners from §6; add `-9x16` versions of either when the launch needs
+stories.
+
+---
+
+## 6. The two social share banners
+
+Two pictures that are not Product Hunt fields and are never uploaded to the
+launch page: one before the day, one on the day. They go on X, LinkedIn,
+Instagram, Slack, Discord and in email, and they are what most people will
+actually see.
+
+| Banner | When it posts | Its one job |
+|---|---|---|
+| **A — Coming soon** | the week before, up to launch eve | make people want to be told the moment it is live |
+| **B — We are live** | launch morning, re-shared through the day | make the upvote the obvious next click |
+
+### 6.1 Sizes
+
+| Shape | Pixels | Where it goes | Required? |
+|---|---|---|---|
+| **16:9 master** | **1600 × 900** | X, LinkedIn, Slack, Discord, email, blog | **Yes — both banners** |
+| Link preview | 1200 × 630 | `og:image` / `twitter:image` on your own page | If the banner is also the link preview |
+| Square | 1080 × 1080 | Instagram and LinkedIn feed | Optional |
+| Vertical | 1080 × 1920 | Stories, Reels, Shorts | Optional |
+
+- Export PNG. JPG at quality 90 only if a file has to come under 1 MB.
+- Lay out the 16:9 first, then **re-lay** the other shapes. Never crop one
+  shape out of another: the type ends up the wrong size and the screenshot
+  gets sliced in half.
+- Keep everything that matters inside the **centre 1200 × 628** of the 16:9
+  master. Timelines crop the edges, and some apps drop an avatar over the
+  bottom-left corner.
+
+### 6.2 What goes on each one
+
+Bold, modern, and almost empty. One sentence, one image, one ask. If a
+reader has to work out what they are looking at, the banner has failed.
+
+**Banner A — coming soon**
+
+- The product icon — the same mark as the 240 × 240 logo, set large.
+- The product name, big.
+- **Launching soon on Product Hunt**, and the date if it is fixed.
+- One line of what the product does. Seven words or fewer.
+- One screenshot, bled off the right or bottom edge. Straight, never tilted.
+- Optional: *Get notified*, with the short link to the upcoming page.
+- Nothing else. No feature list, no team photo, no logos of the tools you
+  built it with, no countdown clock that will be wrong by the time it is
+  seen.
+
+**Banner B — we are live**
+
+- **We're live on Product Hunt** as the headline, in the heaviest weight on
+  the image.
+- The product name and the same one-line promise as banner A.
+- The ask, said plainly: **Upvote it**, with the short launch link beneath.
+- The same icon and the same screenshot treatment as A, so the two read as
+  a pair rather than as two designs.
+- A Product Hunt badge only if it is **the official one from your own
+  launch page, used unmodified**. Never draw your own.
+
+Claim "#1 Product of the Day" only once you have actually won it, and then
+on a third banner — not on this one, written in advance and hoping.
+
+### 6.3 The look
+
+A clean Product Hunt theme, used with restraint:
+
+| Role | Colour |
+|---|---|
+| Accent — **one** element only | **#FF6154** (Product Hunt orange) |
+| Ink, headline | **#21293C** |
+| Canvas | **#FFFFFF**, or **#F6F7F9** for a softer card |
+| Dark variant | canvas **#0C0E12**, ink **#E8EBF0** |
+
+*(These are the values this repository's own site uses for a Product Hunt
+theme. If an exact brand match matters, take the current colours from
+Product Hunt's own brand page rather than from here.)*
+
+- Orange is the accent, never the background. **One** orange thing per
+  banner: the badge, the button, or the underline — not all three.
+- One typeface, two weights: headline at 700, everything else at 400.
+- Both banners share one layout. Only the headline, the ask and the badge
+  change between them.
+- No gradient mesh, no drop shadow on type, no emoji in the headline, no
+  confetti, no stock rocket.
+
+Geometry for the 1600 × 900 master:
+
+| Element | Value |
+|---|---|
+| Safe margin | 80 px |
+| Headline | 84 px / 1.05, weight 700, letter-spacing −0.03em |
+| Supporting line | 34 px / 1.4, muted |
+| Product icon | 96 × 96 px, corner radius 22 |
+| Ask or link line | 30 px, weight 600 |
+| Screenshot panel | 820–900 px wide, radius 16, 1 px border, soft shadow, bled off one edge |
+
+For the 1:1 and 9:16 versions: stack it — icon and headline on top, the
+screenshot below, the ask last. Headline 72 px at 1080 × 1080, 80 px at
+1080 × 1920.
+
+### 6.4 Producing them
+
+Same method as §5 — one HTML template, composed at the exact pixel size and
+screenshotted by the element, so the whole set rebuilds from one command:
+
+```js
+const SHAPES = [
+  { name: '16x9', w: 1600, h: 900 },
+  { name: '1x1',  w: 1080, h: 1080 },
+  { name: '9x16', w: 1080, h: 1920 },
+];
+
+for (const kind of ['coming-soon', 'live']) {
+  for (const shape of SHAPES) {
+    const page = await browser.newPage({ viewport: { width: shape.w, height: shape.h } });
+    await page.setContent(banner(kind, shape));   // one template, three layouts
+    await page.locator('#banner').screenshot({ path: `${OUT}/social-${kind}-${shape.name}.png` });
+    await page.close();
+  }
+}
+```
+
+---
+
+## 7. Video and demo
+
+Both are optional and both move a launch more than a sixth gallery slide.
+
+- **Video** — a link, not an upload. 30 to 90 seconds, the product doing
+  the thing in the first 10. A clean screen recording with a human voice
+  beats a produced trailer. No intro bumper. Captions, because most people
+  watch it muted.
+- **Demo** — a link to a clickable walkthrough, so someone can try the
+  interface without signing up.
+
+Check both links in a signed-out, cookie-free window before launch day. A
+video set to Unlisted is fine; one set to Private is a dead field.
+
+---
+
+## 8. Quality control, before anything is uploaded
+
+Dimensions and files
+
+- [ ] Logo is exactly 240 × 240, square, under 2 MB, JPG/PNG/GIF.
+- [ ] Every gallery image is exactly 1270 × 760.
+- [ ] No SVG anywhere. No PDF. No 0-byte or truncated file.
+- [ ] At least 1 gallery image, 3 or more if you want the strong page.
+- [ ] 8 gallery images or fewer.
+- [ ] Both share banners exist at 1600 × 900, plus any extra shape you
+      promised, each laid out rather than cropped from another.
+
+Content
+
+- [ ] Every screen is from the shipped build, at its true aspect ratio.
+- [ ] Every claim on every image is true of the product today.
+- [ ] Beta, paid or planned features are labelled as such.
+- [ ] No real personal data, customer data, email addresses, API keys,
+      tokens or internal URLs in any capture.
+- [ ] No competitor marks, no borrowed stock art, no invented badges or
+      ratings. Any Product Hunt badge is the official one, unmodified, and
+      no award is claimed that has not been won.
+- [ ] Slide 1 makes sense entirely on its own.
+- [ ] The two banners read as a pair: one layout, one type scale, one
+      accent — only the headline and the ask differ.
+- [ ] The live banner's link opens the launch page in a signed-out window,
+      and the coming-soon banner carries no link that is still a 404.
+
+Legibility
+
+- [ ] Logo still readable at 40 × 40, on white and on near-black.
+- [ ] Smallest type on any slide is 28 px or larger.
+- [ ] Every slide checked at phone width, not only at full size.
+- [ ] Banner headlines readable in a phone timeline, around 380 px wide,
+      and nothing that matters sits outside the centre 1200 × 628.
+- [ ] Spelling and the product's own capitalisation checked on every image.
+
+Rebuildability
+
+- [ ] One command regenerates every asset.
+- [ ] Demo-data seed is committed.
+- [ ] `MEDIA-MANIFEST.md` lists each file, what it shows and where it goes.
+
+---
+
+## 9. Where each file goes in the launch editor
+
+| Field in the editor | File |
+|---|---|
+| **Logo** box, next to the product name | `logo-240x240.png` |
+| **Add images** (launch media) | `gallery-01…` through `gallery-06…`, **in that order** |
+| **Add video** | the video link |
+| **Add demo** | the demo link |
+| *(nowhere — they are for posting)* | `social-coming-soon-*`, `social-live-*` |
+
+Product Hunt will not let a launch be scheduled until the logo and at least
+one gallery image are in place, along with the name, tagline, description,
+launch tags and your maker/hunter role.
+
+If you are uploading through automation rather than by hand: in the live
+form both uploaders are unnamed `input[type="file"]` elements, and the only
+thing separating them is `multiple` — the gallery input has it, the logo
+input does not. Match on that, set the files on the input directly, and
+never click the upload area: the whole region sits under an invisible file
+input and a click opens a native file dialog that blocks the page.
+
+---
+
+## 10. What this skill will not do
+
+- Invent a feature, a screen, a metric, a rating or a testimonial.
+- Reuse another product's assets, headlines or screenshots.
+- Dress a mock-up as a real interface.
+- Put a competitor's mark into an asset, or arrange Product Hunt's branding
+  to suggest an endorsement, a ranking or an award that was not given. The
+  official badge from your own launch page, used unmodified on a share
+  banner, is the one legitimate use.
+- Claim an asset was verified when it was not.
+
+---
+
+## 11. Re-check these before a launch you care about
+
+Product Hunt changes the editor and these numbers with it. Before trusting
+the table in §1, open:
+
+- Product Hunt Help Center, *Launch Guide* → **"4. Build your product
+  page"** — the logo and gallery sizes, the required list and the
+  "make it stand out" list come from here.
+- The **live submission editor itself** — the one source that cannot be out
+  of date. The uploader's own `accept` attribute is the real format list.
+
+Then change §1, change the date on it, and say in your handover which
+numbers you confirmed and when.
+</textarea>
+<script>
+  // The button is a convenience. Everything on this page is also in the
+  // download above, so the page is useful with scripting switched off.
+  const button = document.getElementById('copy');
+  const source = document.getElementById('src');
+  button.addEventListener('click', async () => {
+    const say = (text) => {
+      button.textContent = text;
+      setTimeout(() => { button.textContent = button.dataset.label; }, 1800);
+    };
+    try {
+      await navigator.clipboard.writeText(source.value);
+      say('Copied');
+    } catch {
+      // No clipboard permission (or no secure context): select it instead, so
+      // the reader can still copy with the keyboard.
+      source.hidden = false;
+      source.style.cssText = 'position:fixed;left:-9999px;top:0';
+      source.select();
+      const ok = document.execCommand && document.execCommand('copy');
+      source.hidden = true;
+      say(ok ? 'Copied' : 'Press Ctrl+C');
+    }
+  });
+</script>
+</body>
+</html>
