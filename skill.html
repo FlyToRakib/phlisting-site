@@ -80,14 +80,7 @@
     color: var(--text); text-decoration: none;
   }
   .bar .primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .note { color: var(--muted); font-size: 14px; margin: 0 0 32px; }
-  .shots { margin: 0 0 44px; display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); }
-  .shots img {
-    width: 100%; height: auto; display: block; border-radius: 10px;
-    border: 1px solid var(--border); background: #00072e;
-  }
-  .shots figcaption { grid-column: 1 / -1; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
-  @media (max-width: 560px) { .shots { grid-template-columns: 1fr 1fr; } }
+  .note { color: var(--muted); font-size: 14px; margin: 0 0 40px; }
   footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
   footer a { color: var(--muted); }
 </style>
@@ -113,15 +106,6 @@
     <code>~/.claude/skills/</code>, or paste it into whichever AI assistant is making
     your launch assets. The generator is one Node file: change four values and it
     writes all nine banners.</p>
-
-  <figure class="shots">
-    <img src="preview-coming-soon.jpg" alt="Coming soon banner: the product logo on a white pill, a gradient headline, and the launch date on a deep navy canvas" width="540" height="540" loading="lazy">
-    <img src="preview-live.jpg" alt="Live now banner: the Product Hunt upvote widget with the vote count, under a gradient headline reading Give an Upvote on" width="540" height="540" loading="lazy">
-    <img src="preview-rank.jpg" alt="Day rank banner: Day Rank #10 as a gradient display line above the Product Hunt upvote widget" width="540" height="540" loading="lazy">
-    <figcaption>The three launch banners, rendered by the generator in this page from
-      the design system in section 6. Nothing here is a mock-up: these are the files
-      it writes.</figcaption>
-  </figure>
 
 <p><strong>Reusable workflow for producing the logo, the gallery images, the video and demo links, and the three launch banners — for any product.</strong></p>
 <blockquote><p><strong>Purpose:</strong> media only. This skill covers the pictures: the square logo, the gallery images, the two link fields beside them, and the three launch banners that carry the launch off Product Hunt — <em>coming soon</em>, <em>live now</em> and <em>day rank</em>. It does not write the name, tagline, description, launch tags or the maker comment.</p><p><strong>Important:</strong> this is a process, not a template pack. Never carry a headline, a claim, a screenshot, a metric or a brand colour over from another product. Every asset must come from the target product's own shipped interface and its own verified facts.</p></blockquote>
