@@ -50,14 +50,8 @@ const CONFIG = {
 
 /* ─────────────────────────────── the system ─────────────────────────────── */
 
-// Sampled from the reference banners rather than guessed.
+// Product Hunt's own colours, fixed for every product. Sampled, not guessed.
 const T = {
-  canvas0: '#00072E',
-  canvas1: '#000A34',
-  canvas2: '#000930',
-  glowIndigo: '20, 26, 122',
-  glowRoyal: '10, 58, 143',
-  glowCore: '12, 22, 86',
   coral: '#FF6154',
   coralDeep: '#E8412F',
   tint: '#FFF1EF',
@@ -65,6 +59,36 @@ const T = {
   white: '#FFFFFF',
   muted: '#A1AAB7',
 };
+
+/**
+ * The canvas is built from the product's own accent, not from a fixed navy.
+ * Ten launches rendered with one hardcoded background look like ten copies of
+ * the same poster; derived this way, a blue product gets a navy field, a green
+ * one a deep forest, a purple one a deep violet -- same depth, same structure,
+ * same Product Hunt coral on top, but unmistakably that product's banner.
+ */
+function hueOf(hex) {
+  const n = hex.replace('#', '');
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b);
+  const d = max - Math.min(r, g, b);
+  if (!d) return 222;                                   // a grey mark: fall back to navy
+  const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return (h * 60 + 360) % 360;
+}
+
+function canvasOf(accent) {
+  const h = Math.round(hueOf(accent));
+  const alt = Math.round((h + 32) % 360);               // the second light, a shade along
+  return {
+    base: `hsl(${h} 78% 8%)`,
+    deep: `hsl(${h} 86% 5%)`,
+    third: `hsl(${alt} 74% 7%)`,
+    glowA: `hsla(${h} 76% 30% / .58)`,
+    glowB: `hsla(${alt} 80% 31% / .60)`,
+    glowCore: `hsla(${h} 68% 22% / .50)`,
+  };
+}
 
 /** Grain, so a large flat gradient does not band on a phone screen. */
 const NOISE = `url("data:image/svg+xml,${encodeURIComponent(
@@ -272,6 +296,7 @@ function html(cfg, variant, shapeName) {
   const { w, h, s, stack } = SHAPES[shapeName];
   const v = VARIANTS[variant](cfg, s, stack);
   const gap = stack === 'split' ? 34 : 46;
+  const C = canvasOf(cfg.accent);
 
   return `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -284,10 +309,10 @@ function html(cfg, variant, shapeName) {
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     gap:${px(gap, s)}; padding:${px(76, s)} ${px(72, s)} ${px(88, s)};
     background:
-      radial-gradient(${px(1250, s)} ${px(980, s)} at 6% 16%,  rgba(${T.glowIndigo},.58), transparent 62%),
-      radial-gradient(${px(1150, s)} ${px(950, s)} at 94% 90%, rgba(${T.glowRoyal},.60), transparent 60%),
-      radial-gradient(${px(980, s)}  ${px(760, s)} at 50% 46%, rgba(${T.glowCore},.50), transparent 72%),
-      linear-gradient(162deg, ${T.canvas1} 0%, ${T.canvas0} 56%, ${T.canvas2} 100%);
+      radial-gradient(${px(1250, s)} ${px(980, s)} at 6% 16%,  ${C.glowA}, transparent 62%),
+      radial-gradient(${px(1150, s)} ${px(950, s)} at 94% 90%, ${C.glowB}, transparent 60%),
+      radial-gradient(${px(980, s)}  ${px(760, s)} at 50% 46%, ${C.glowCore}, transparent 72%),
+      linear-gradient(162deg, ${C.base} 0%, ${C.deep} 56%, ${C.third} 100%);
   }
   /* Grain first, vignette over it: flat navy bands badly on a phone. */
   #banner::before{content:"";position:absolute;inset:0;background-image:${NOISE};

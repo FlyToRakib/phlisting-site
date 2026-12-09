@@ -368,15 +368,22 @@ one config object at the top, nine PNGs out (three moments × three shapes).
 Product Hunt's colours carry the banner; the product supplies exactly one
 accent. These are sampled values, not approximations of a memory of them.
 
+**The canvas is derived from the product, never hardcoded.** Ten launches
+rendered on one fixed navy look like ten copies of the same poster. Take the
+hue of the product's own mark and build the field from it, so a blue product
+gets a navy field, a green one a deep forest, a purple one a deep violet —
+same depth, same structure, same Product Hunt coral on top, but unmistakably
+that product's banner.
+
 | Token | Value | What it is for |
 |---|---|---|
-| `canvas-0` | **#00072E** | deepest navy, the corners |
-| `canvas-1` | **#000A34** | base navy, most of the field |
-| `canvas-2` | **#000930** | the third stop, so the gradient is not symmetrical |
-| `glow-indigo` | **rgb(20, 26, 122)** | the top-left light |
-| `glow-royal` | **rgb(10, 58, 143)** | the bottom-right light |
-| `glow-core` | **rgb(12, 22, 86)** | a soft lift behind the content |
-| `coral` | **#FF6154** | Product Hunt's orange: the widget, the gradient, one rule |
+| `base` | `hsl(H 78% 8%)` | most of the field, at the product's hue **H** |
+| `deep` | `hsl(H 86% 5%)` | the darkest stop, the corners |
+| `third` | `hsl(H+32 74% 7%)` | a shade along, so the gradient is not symmetrical |
+| `glow-a` | `hsla(H 76% 30% / .58)` | the top-left light |
+| `glow-b` | `hsla(H+32 80% 31% / .60)` | the bottom-right light |
+| `glow-core` | `hsla(H 68% 22% / .50)` | a soft lift behind the content |
+| `coral` | **#FF6154** | Product Hunt's orange: the widget, the gradient, one rule. **Fixed for every product.** |
 | `coral-deep` | **#E8412F** | the far end of the headline gradient |
 | `tint` | **#FFF1EF** | the upvote panel behind the count |
 | `ink` | **#0F1424** | text on white cards |
@@ -394,12 +401,18 @@ Deep navy lit from two corners, grained, then vignetted. Every number here is
 in square-master pixels; scale them with the shape.
 
 ```css
+/* H is the hue of the product's own mark. A navy field like the one below is
+   what H = 222 gives you; a green product gets the same structure in green. */
 background:
-  radial-gradient(1250px 980px at  6% 16%, rgba(20, 26, 122, .58), transparent 62%),
-  radial-gradient(1150px 950px at 94% 90%, rgba(10, 58, 143, .60), transparent 60%),
-  radial-gradient( 980px 760px at 50% 46%, rgba(12, 22,  86, .50), transparent 72%),
-  linear-gradient(162deg, #000A34 0%, #00072E 56%, #000930 100%);
+  radial-gradient(1250px 980px at  6% 16%, hsla(H       76% 30% / .58), transparent 62%),
+  radial-gradient(1150px 950px at 94% 90%, hsla(H + 32  80% 31% / .60), transparent 60%),
+  radial-gradient( 980px 760px at 50% 46%, hsla(H       68% 22% / .50), transparent 72%),
+  linear-gradient(162deg, hsl(H 78% 8%) 0%, hsl(H 86% 5%) 56%, hsl(H + 32 74% 7%) 100%);
 ```
+
+The product's mark, its wordmark and the "Live Now" line keep the product's
+**real** brand colour — purple stays purple, green stays green. Only the
+field beneath them is derived, and only Product Hunt's coral sits on top.
 
 Then, in this order and nothing out of it:
 
