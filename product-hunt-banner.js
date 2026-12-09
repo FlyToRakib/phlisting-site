@@ -2,374 +2,309 @@
 // Product Hunt launch banners, for any product.
 //
 // The reference implementation of section 6 of
-// product-hunt-media-assets-skill.md: a deep-navy canvas lit by two radial
-// glows, a gradient display headline, the Product Hunt upvote widget, the
-// product's own logo on a white pill, and a ghosted icon layer underneath
-// that gives the thing depth instead of leaving it flat.
+// product-hunt-media-assets-skill.md. Clean, minimal, high contrast:
 //
-//   node docs/product-hunt-media/banner.js
-//   node docs/product-hunt-media/banner.js --out ./assets --config ./my-product.json
+//   - a near-black field tinted with the product's own hue, a fine grid that
+//     fades out from the hero, and one soft glow of the product's colour
+//     behind the Product Hunt badge;
+//   - white type only, with one phrase in Product Hunt coral;
+//   - the product's mark in its real brand colours, at the top;
+//   - the Product Hunt badge as the hero object.
 //
-// Three moments, three shapes each:
+// Product colour is never used as text. It is used as light -- the glow and
+// the tint of the field -- so it can never sink into its own background.
 //
-//   coming-soon   before the day      "Live soon on Product Hunt"
-//   live          launch morning      "Give an upvote on Product Hunt"
-//   rank          after the result    "Day Rank #N -- thank you"
+// Run it (Node 22+; on older Node rename it to .mjs):
 //
-// Everything a product needs to change lives in CONFIG below, or in the JSON
-// file passed with --config. Nothing else in this file is product-specific.
+//   npm i playwright && npx playwright install chromium      # once
+//   node product-hunt-banner.js --config my-product.json --out ./assets
+//
+// my-product.json overrides any field of CONFIG below, for example:
+//
+//   { "name": "Lumen", "accent": "#7C3AED", "logo": { "file": "logo.png" },
+//     "promise": "Notes that think in links, not folders.",
+//     "link": "producthunt.com/posts/lumen", "date": "15 November 2026",
+//     "votes": null }
+//
+// Three moments, three shapes each, nine files:
+//
+//   coming-soon   before the day
+//   live          launch day
+//   rank          after the result      (--only live renders one moment)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const WEB_DIR = path.resolve(HERE, '..', '..', 'phlisting-web');
-const { chromium } = createRequire(path.join(WEB_DIR, 'package.json'))('playwright');
+
+// Playwright from the PHListing repo when run there, otherwise from the folder
+// it is run in. Anywhere else, once:  npm i playwright && npx playwright install chromium
+const WEB_PKG = path.resolve(HERE, '..', '..', 'phlisting-web', 'package.json');
+const anchor = fs.existsSync(WEB_PKG) ? WEB_PKG : path.join(process.cwd(), 'package.json');
+let chromium;
+try {
+  ({ chromium } = createRequire(anchor)('playwright'));
+} catch {
+  console.error('Playwright is not installed here. Run:\n  npm i playwright && npx playwright install chromium');
+  process.exit(1);
+}
 
 /* ────────────────────────────── the product ────────────────────────────── */
 
 const CONFIG = {
   name: 'PHListing',
-  // The product's own accent, used for its wordmark and the "live" flash.
-  // Everything else on the banner is Product Hunt's palette.
+  // The product's brand colour. It tints the field and lights the glow;
+  // it is never used for text.
   accent: '#FF6154',
-  // The square mark. An inline SVG string, or { file: 'path/to/logo.png' }.
+  // The square mark, in its own colours. Inline SVG, or { file: 'logo.png' }.
   logo: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'
     + '<rect width="100" height="100" rx="22" fill="#ff6154"/>'
     + '<path d="M22 57.2 50 32l28 25.2v17L50 49 22 74.2Z" fill="#fff"/></svg>',
-  // Seven words or fewer. Shown on the coming-soon banner.
+  // One line, seven words or fewer. The live banner's sub-line.
   promise: 'Write the listing. Launch through the API.',
-  url: 'phlisting.app',
+  // Where the reader should go. Shown small at the foot.
+  link: 'producthunt.com/posts/phlisting',
   date: '15 November 2026',
-  time: '08:00 AM PT',
-  // Real numbers only. Leave votes null before there are any.
+  time: '12:01 AM PT',
+  // Real numbers only. null before there are any.
   votes: 948,
   rank: 10,
+  // Optional overrides for the three headlines. [Brackets] mark the one
+  // phrase set in Product Hunt coral.
+  headlines: {},
 };
 
 /* ─────────────────────────────── the system ─────────────────────────────── */
 
-// Product Hunt's own colours, fixed for every product. Sampled, not guessed.
-const T = {
+// Product Hunt's colours. Identical for every product.
+const PH = {
   coral: '#FF6154',
-  coralDeep: '#E8412F',
   tint: '#FFF1EF',
-  ink: '#0F1424',
-  white: '#FFFFFF',
-  muted: '#A1AAB7',
+  tintLine: '#F6D9D4',
+  ink: '#0B0F19',
+  label: '#8A90A0',
 };
 
-/**
- * The canvas is built from the product's own accent, not from a fixed navy.
- * Ten launches rendered with one hardcoded background look like ten copies of
- * the same poster; derived this way, a blue product gets a navy field, a green
- * one a deep forest, a purple one a deep violet -- same depth, same structure,
- * same Product Hunt coral on top, but unmistakably that product's banner.
- */
-function hueOf(hex) {
+function hslOf(hex) {
   const n = hex.replace('#', '');
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16) / 255);
   const max = Math.max(r, g, b);
-  const d = max - Math.min(r, g, b);
-  if (!d) return 222;                                   // a grey mark: fall back to navy
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  const d = max - min;
+  if (!d) return { h: 0, s: 0, l };
+  const s = d / (1 - Math.abs(2 * l - 1));
   const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  return (h * 60 + 360) % 360;
-}
-
-function canvasOf(accent) {
-  const h = Math.round(hueOf(accent));
-  const alt = Math.round((h + 32) % 360);               // the second light, a shade along
-  return {
-    base: `hsl(${h} 78% 8%)`,
-    deep: `hsl(${h} 86% 5%)`,
-    third: `hsl(${alt} 74% 7%)`,
-    glowA: `hsla(${h} 76% 30% / .58)`,
-    glowB: `hsla(${alt} 80% 31% / .60)`,
-    glowCore: `hsla(${h} 68% 22% / .50)`,
-  };
-}
-
-/** Grain, so a large flat gradient does not band on a phone screen. */
-const NOISE = `url("data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180">'
-  + '<filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/>'
-  + '<feColorMatrix type="saturate" values="0"/></filter>'
-  + '<rect width="180" height="180" filter="url(#n)" opacity="0.5"/></svg>',
-)}")`;
-
-const ICON = {
-  // Outlined, so the ghost layer reads as texture rather than as a sticker.
-  thumb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"'
-    + ' stroke-linejoin="round"><path d="M7 22V10l5-8a2.5 2.5 0 0 1 2.4 3.2L13.2 9H19a2.5 2.5 0'
-    + ' 0 1 2.4 3.1l-1.8 7A2.5 2.5 0 0 1 17.2 21H7Z"/><rect x="2" y="10" width="5" height="12"'
-    + ' rx="1.4"/></svg>',
-  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"'
-    + ' stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16M5 13l7 7 7-7"/></svg>',
-  spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.3 5.1 10.8 12 12'
-    + '-6.9 1.2-11.4 5.7-12 12-.6-6.3-5.1-10.8-12-12C6.9 10.8 11.4 6.3 12 0Z"/></svg>',
-  heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8.5-5.2-8.5-11A4.9 4.9 0'
-    + ' 0 1 12 7a4.9 4.9 0 0 1 8.5 3c0 5.8-8.5 11-8.5 11Z"/></svg>',
-  wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"'
-    + ' stroke-linecap="round"><circle cx="5" cy="12" r="2.1" fill="currentColor" stroke="none"/>'
-    + '<path d="M10.2 7.6A6.6 6.6 0 0 1 12.6 12a6.6 6.6 0 0 1-2.4 4.4"/>'
-    + '<path d="M15.1 4.2A11 11 0 0 1 19 12a11 11 0 0 1-3.9 7.8"/></svg>',
-  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
-    + ' stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 4 2 7M19 4l3 3"/></svg>',
-  arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
-    + ' stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
-};
-
-/** The Product Hunt mark: a coral disc with the cat-ear P, drawn to their shape. */
-const PH_MARK = (size) => `
-  <span class="ph-mark" style="width:${size}px;height:${size}px">
-    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="${T.coral}"/>
-      <path d="M22.5 11H15v18h4.2v-5.4h3.3a6.3 6.3 0 0 0 0-12.6Zm0 8.8h-3.3v-5h3.3a2.5 2.5 0 0 1 0 5Z"
-        fill="#fff"/></svg>
-  </span>`;
-
-/* ───────────────────────────────── shapes ───────────────────────────────── */
-
-// One design, three frames. `s` scales every length from the 1080 square, so
-// nothing is ever cropped out of another shape -- each one is laid out.
-const SHAPES = {
-  '1x1': { w: 1080, h: 1080, s: 1, stack: 'column' },
-  '16x9': { w: 1600, h: 900, s: 0.92, stack: 'split' },
-  '9x16': { w: 1080, h: 1920, s: 1.08, stack: 'column' },
-};
-
-/* ─────────────────────────────── components ─────────────────────────────── */
-
-const px = (n, s) => `${Math.round(n * s)}px`;
-
-function logoMark(cfg, size, s) {
-  if (typeof cfg.logo === 'object' && cfg.logo.file) {
-    const b64 = fs.readFileSync(path.resolve(cfg.logo.file)).toString('base64');
-    const ext = path.extname(cfg.logo.file).slice(1).toLowerCase();
-    return `<img src="data:image/${ext === 'svg' ? 'svg+xml' : ext};base64,${b64}"
-      style="width:${px(size, s)};height:${px(size, s)};border-radius:${px(size * 0.22, s)}">`;
-  }
-  return `<span style="width:${px(size, s)};height:${px(size, s)};display:block">${cfg.logo}</span>`;
-}
-
-/** The product's own badge: white pill, its mark, its wordmark in its colour. */
-function productPill(cfg, s, scale = 1) {
-  return `
-  <div class="pill" style="
-    height:${px(132 * scale, s)}; border-radius:999px; padding:0 ${px(52 * scale, s)};
-    gap:${px(24 * scale, s)}; box-shadow:0 ${px(9 * scale, s)} 0 rgba(104,26,20,.85),
-      0 ${px(30 * scale, s)} ${px(60 * scale, s)} rgba(0,0,0,.45);">
-    ${logoMark(cfg, 60 * scale, s)}
-    <span style="font-size:${px(60 * scale, s)}; font-weight:700; letter-spacing:-.025em;
-      color:${cfg.accent}">${cfg.name}</span>
-  </div>`;
+  return { h: (h * 60 + 360) % 360, s, l };
 }
 
 /**
- * The Product Hunt upvote widget. This is the shape everyone recognises, and
- * the only number on the banner: it must be the real one. Where Product Hunt
- * gives you an official embed for your launch, prefer that over this.
+ * The field, from the product's colour. Near-black with only a hint of the
+ * hue, so white type always clears 15:1; the colour shows up as light, not
+ * as paint. A grey or black mark has no hue to give, so it gets a cool slate.
  */
-function upvoteCard(cfg, s, { votes = cfg.votes, scale = 1 } = {}) {
-  const count = votes == null ? '&#9679;&#9679;&#9679;' : votes;
-  return `
-  <div class="upvote" style="
-    height:${px(212 * scale, s)}; border-radius:${px(26 * scale, s)};
-    box-shadow:0 ${px(34 * scale, s)} ${px(70 * scale, s)} rgba(0,0,0,.42);">
-    <div class="upvote-main" style="padding:0 ${px(54 * scale, s)}; gap:${px(30 * scale, s)}">
-      ${PH_MARK(Math.round(96 * scale * s))}
-      <span style="font-size:${px(58 * scale, s)}; font-weight:800; letter-spacing:-.02em;
-        color:${T.ink}">Product Hunt</span>
-    </div>
-    <div class="upvote-count" style="width:${px(250 * scale, s)}; gap:${px(6 * scale, s)}">
-      <span style="
-        width:0;height:0;
-        border-left:${px(31 * scale, s)} solid transparent;
-        border-right:${px(31 * scale, s)} solid transparent;
-        border-bottom:${px(34 * scale, s)} solid ${T.coral};
-        border-radius:${px(5 * scale, s)};"></span>
-      <span style="font-size:${px(62 * scale, s)}; font-weight:800; letter-spacing:-.01em;
-        color:${T.ink}">${count}</span>
-    </div>
-  </div>`;
+function fieldOf(accent) {
+  let { h, s } = hslOf(accent);
+  if (s < 0.15) { h = 228; s = 0.2; }
+  h = Math.round(h);
+  const sat = Math.round(Math.min(s * 100, 42));
+  return {
+    base: `hsl(${h} ${sat}% 5%)`,
+    lift: `hsl(${h} ${Math.min(sat + 6, 48)}% 9%)`,
+    glow: `hsla(${h} 88% 58% / .34)`,
+    glowSoft: `hsla(${h} 88% 58% / .12)`,
+  };
 }
 
-/** Two-up row: the product's site on its own colour, Product Hunt on white. */
-function splitCard(cfg, s) {
-  return `
-  <div class="split" style="height:${px(236, s)}; border-radius:${px(26, s)};
-    box-shadow:0 ${px(34, s)} ${px(70, s)} rgba(0,0,0,.42)">
-    <div class="split-a" style="background:${cfg.accent}; gap:${px(22, s)}">
-      <span class="ring" style="width:${px(66, s)};height:${px(66, s)}">
-        <i style="width:${px(34, s)};height:${px(34, s)};color:#fff">${ICON.arrowRight}</i>
-      </span>
-      <span style="font-size:${px(46, s)};font-weight:600;color:#fff">${cfg.url}</span>
-    </div>
-    <div class="split-b" style="gap:${px(22, s)}">
-      ${PH_MARK(Math.round(78 * s))}
-      <span style="font-size:${px(46, s)};font-weight:800;color:${T.ink};letter-spacing:-.02em">Product Hunt</span>
-    </div>
-  </div>`;
+/** Grain, so the gradients do not band on a phone screen. */
+const NOISE = `url("data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">'
+  + '<filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3"/>'
+  + '<feColorMatrix type="saturate" values="0"/></filter>'
+  + '<rect width="160" height="160" filter="url(#n)"/></svg>',
+)}")`;
+
+/** The Product Hunt mark: a coral disc and a white P, optically centred. */
+const PH_MARK = `<svg viewBox="0 0 40 40" aria-hidden="true">
+  <circle cx="20" cy="20" r="20" fill="${PH.coral}"/>
+  <path d="M16.6 11.2h6.6a6.4 6.4 0 0 1 0 12.8h-2.6v5H16.6Zm4 3.8v5.2h2.5a2.6 2.6 0 0 0 0-5.2Z" fill="#fff"/>
+</svg>`;
+
+/** Product Hunt's upvote triangle, with softened corners like the real button. */
+const TRIANGLE = `<svg viewBox="0 0 26 22" aria-hidden="true">
+  <path d="M11.3 1.6a2 2 0 0 1 3.4 0l10 16.8A2 2 0 0 1 23 21.4H3a2 2 0 0 1-1.7-3Z" fill="${PH.coral}"/>
+</svg>`;
+
+/* ───────────────────────────────── shapes ───────────────────────────────── */
+
+// Each shape is laid out, never cropped from another. `s` scales every
+// length from the 1080 square. `padY` on the vertical keeps the name and the
+// link out of the top 250 px and bottom 340 px that Stories, Reels and TikTok
+// cover with their own interface.
+const SHAPES = {
+  '1x1': { w: 1080, h: 1080, s: 1, layout: 'stack' },
+  '16x9': { w: 1600, h: 900, s: 1, layout: 'split' },
+  '9x16': { w: 1080, h: 1920, s: 1.3, layout: 'stack', padY: [270, 360] },
+};
+
+/* ─────────────────────────────── content ─────────────────────────────────── */
+
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** "[phrase]" becomes the one coral highlight; everything else stays white. */
+const mark = (t) => esc(t).replace(/\[([^\]]+)\]/g, '<span class="hl">$1</span>');
+
+function dateParts(date) {
+  const [day, month] = String(date).trim().split(/\s+/);
+  return { day: day ?? '', month: (month ?? '').slice(0, 3).toUpperCase() };
 }
 
-/** The layer that stops a banner looking like a slide: ghosts, sparks, hearts. */
-function decor(s, { confetti = false } = {}) {
-  const ghost = (left, top, size, rot, op) => `
-    <i class="ghost" style="left:${left}%;top:${top}%;width:${px(size, s)};height:${px(size, s)};
-      transform:rotate(${rot}deg);opacity:${op}">${ICON.thumb}</i>`;
-  const spark = (left, top, size, op, color) => `
-    <i class="spark" style="left:${left}%;top:${top}%;width:${px(size, s)};height:${px(size, s)};
-      opacity:${op};color:${color}">${ICON.spark}</i>`;
-  const heart = (left, top, size, op, color) => `
-    <i class="spark" style="left:${left}%;top:${top}%;width:${px(size, s)};height:${px(size, s)};
-      opacity:${op};color:${color}">${ICON.heart}</i>`;
-  const streamer = (left, top, rot, len, color) => `
-    <i class="streamer" style="left:${left}%;top:${top}%;height:${px(len, s)};
-      transform:rotate(${rot}deg);background:${color}"></i>`;
-
-  return `
-  <div class="decor">
-    ${ghost(6, 56, 190, -14, 0.05)}
-    ${ghost(79, 66, 240, 12, 0.05)}
-    ${ghost(42, 83, 150, -6, 0.04)}
-    ${spark(79, 54.5, 60, 0.95, '#fff')}
-    ${spark(85.5, 59, 32, 0.9, T.coral)}
-    ${spark(13.5, 29, 26, 0.5, '#fff')}
-    ${heart(70, 7.5, 28, 0.9, T.coral)}
-    ${heart(83.4, 3.4, 44, 1, '#fff')}
-    ${heart(89, 10.5, 21, 0.75, '#fff')}
-    <span class="blob" style="left:83%;top:5.6%;width:${px(48, s)};height:${px(138, s)}"></span>
-    ${confetti ? [
-    // Corners only. A streamer across a headline is confetti on the reader's face.
-    streamer(4.5, 4, 18, 140, '#5ad1ff'), streamer(9.5, 1.5, -22, 112, '#ffd166'),
-    streamer(2.5, 12, 34, 86, '#c084fc'),
-    streamer(93, 3, 20, 150, '#4ade80'), streamer(96.5, 11, -16, 104, '#ff9f68'),
-  ].join('') : ''}
-  </div>`;
-}
-
-/* ──────────────────────────────── variants ──────────────────────────────── */
-
-const VARIANTS = {
-  'coming-soon': (cfg, s, shape) => ({
-    confetti: true,
-    caption: null,
-    body: `
-      ${productPill(cfg, s)}
-      <h1 class="display" style="font-size:${px(shape === 'split' ? 104 : 112, s)}">
-        Live soon on <i class="wifi" style="width:${px(72, s)};height:${px(72, s)}">${ICON.wifi}</i>
-      </h1>
-      ${splitCard(cfg, s)}
-      <div class="rule" style="width:${px(74, s)};height:${px(6, s)}"></div>
-      <p class="meta" style="font-size:${px(50, s)}">${cfg.date}</p>
-      <p class="meta strong" style="font-size:${px(54, s)}">
-        <i style="width:${px(50, s)};height:${px(50, s)};color:${T.muted}">${ICON.clock}</i> ${cfg.time}
-      </p>`,
+const MOMENTS = {
+  'coming-soon': (c) => ({
+    status: 'Coming soon',
+    headline: c.headlines.comingSoon ?? 'Launching on [Product Hunt]',
+    sub: `${c.date} · ${c.time}`,
+    badge: { label: 'Get notified on', right: 'date' },
   }),
-
-  live: (cfg, s) => ({
-    caption: 'Show your love for',
-    body: `
-      ${productPill(cfg, s)}
-      <h1 class="display" style="font-size:${px(97, s)};white-space:nowrap">Give an Upvote on</h1>
-      <div class="rule" style="width:${px(100, s)};height:${px(7, s)}"></div>
-      ${upvoteCard(cfg, s)}
-      <p class="flash" style="font-size:${px(96, s)};color:${cfg.accent}">
-        Live Now <i class="wifi" style="width:${px(74, s)};height:${px(74, s)}">${ICON.wifi}</i>
-      </p>`,
+  live: (c) => ({
+    status: 'Launch day',
+    headline: c.headlines.live ?? 'We’re live on [Product Hunt]',
+    sub: c.promise,
+    badge: { label: 'Upvote us on', right: 'votes' },
   }),
-
-  rank: (cfg, s) => ({
-    confetti: true,
-    caption: 'Thank You, We Made It!',
-    body: `
-      <h1 class="display" style="font-size:${px(150, s)};line-height:.98;white-space:nowrap">Day Rank #${cfg.rank}</h1>
-      ${upvoteCard(cfg, s)}
-      <p class="sub" style="font-size:${px(66, s)}">Vote for Us to Go #1</p>
-      ${productPill(cfg, s, 0.86)}`,
+  rank: (c) => ({
+    status: 'Final results',
+    headline: c.headlines.rank ?? `[#${c.rank}] Product of the Day`,
+    sub: `Thank you to everyone who upvoted ${c.name}.`,
+    badge: { label: 'Featured on', right: 'votes' },
   }),
 };
 
 /* ──────────────────────────────── the page ──────────────────────────────── */
 
-function html(cfg, variant, shapeName) {
-  const { w, h, s, stack } = SHAPES[shapeName];
-  const v = VARIANTS[variant](cfg, s, stack);
-  const gap = stack === 'split' ? 34 : 46;
-  const C = canvasOf(cfg.accent);
+function logoTag(cfg) {
+  if (typeof cfg.logo === 'object' && cfg.logo.file) {
+    const b64 = fs.readFileSync(path.resolve(cfg.logo.file)).toString('base64');
+    const ext = path.extname(cfg.logo.file).slice(1).toLowerCase();
+    return `<img alt="" src="data:image/${ext === 'svg' ? 'svg+xml' : ext};base64,${b64}">`;
+  }
+  return cfg.logo;
+}
+
+function html(cfg, moment, shapeName) {
+  const { w, h, s, layout, padY } = SHAPES[shapeName];
+  const m = MOMENTS[moment](cfg);
+  const F = fieldOf(cfg.accent);
+  const u = (n) => `${Math.round(n * s * 100) / 100}px`;
+  const split = layout === 'split';
+  const { day, month } = dateParts(cfg.date);
+
+  const right = m.badge.right === 'date'
+    ? `<div class="ph-right"><span class="ph-month">${esc(month)}</span><span class="ph-day">${esc(day)}</span></div>`
+    : `<div class="ph-right"><i class="ph-tri">${TRIANGLE}</i>
+        <span class="ph-count">${cfg.votes == null ? '—' : esc(cfg.votes)}</span></div>`;
+
+  const glowAt = split ? '75% 52%' : '50% 66%';
 
   return `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#000}
   #banner{
-    position:relative; width:${w}px; height:${h}px; overflow:hidden;
-    font-family:Poppins,"Segoe UI",system-ui,sans-serif; color:#fff;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:${px(gap, s)}; padding:${px(76, s)} ${px(72, s)} ${px(88, s)};
+    position:relative; width:${w}px; height:${h}px; overflow:hidden; color:#fff;
+    font-family:Inter,"Segoe UI",system-ui,sans-serif;
+    font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
     background:
-      radial-gradient(${px(1250, s)} ${px(980, s)} at 6% 16%,  ${C.glowA}, transparent 62%),
-      radial-gradient(${px(1150, s)} ${px(950, s)} at 94% 90%, ${C.glowB}, transparent 60%),
-      radial-gradient(${px(980, s)}  ${px(760, s)} at 50% 46%, ${C.glowCore}, transparent 72%),
-      linear-gradient(162deg, ${C.base} 0%, ${C.deep} 56%, ${C.third} 100%);
+      radial-gradient(ellipse ${u(860)} ${u(600)} at ${glowAt}, ${F.glow}, transparent 70%),
+      radial-gradient(ellipse 130% 85% at 50% 0%, ${F.lift}, ${F.base} 72%);
   }
-  /* Grain first, vignette over it: flat navy bands badly on a phone. */
-  #banner::before{content:"";position:absolute;inset:0;background-image:${NOISE};
-    background-size:${px(180, s)} ${px(180, s)};opacity:.05;mix-blend-mode:overlay;pointer-events:none}
-  #banner::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(125% 125% at 50% 48%, transparent 52%, rgba(0,0,0,.52) 100%)}
-  .decor{position:absolute;inset:0;pointer-events:none}
-  .decor i{position:absolute;display:block}
-  .decor svg{width:100%;height:100%;display:block}
-  .ghost{color:#9fb4ff}
-  .spark{filter:drop-shadow(0 0 ${px(18, s)} rgba(255,255,255,.35))}
-  .blob{position:absolute;display:block;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;
-    background:linear-gradient(168deg,#ffb4a6 0%,${T.coral} 34%,#9c2433 72%,rgba(60,12,24,0) 100%);
-    filter:blur(${px(1, s)});opacity:.95;transform:rotate(14deg) scaleX(.86)}
-  .streamer{position:absolute;display:block;width:${px(7, s)};border-radius:999px;opacity:.85}
-  /* In flow, not absolute: it must never land on the caption behind it. */
-  .top-arrow{display:block;flex:none;width:${px(92, s)};height:${px(92, s)};
-    color:#2f3c6b;opacity:.95;margin-bottom:${px(-14, s)}}
-  .top-arrow svg{width:100%;height:100%;display:block}
-  .content{position:relative;display:flex;flex-direction:column;align-items:center;
-    gap:${px(gap, s)};width:100%;max-width:${px(1010, s)}}
-  .caption{font-size:${px(56, s)};font-weight:600;color:#dbe2ef;letter-spacing:-.01em;text-align:center}
-  .display{
-    font-weight:800;letter-spacing:-.035em;line-height:1.02;text-align:center;
-    background:linear-gradient(97deg,#FFFFFF 0%,#FFE4DE 34%,${T.coral} 74%,${T.coralDeep} 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    display:flex;align-items:center;justify-content:center;gap:${px(22, s)};flex-wrap:wrap}
-  .display .wifi{color:${T.coral};-webkit-text-fill-color:initial}
-  .rule{background:${T.coral};border-radius:999px;opacity:.9}
-  .sub{font-weight:500;color:#e7ecf6;text-align:center;letter-spacing:-.015em}
-  .meta{color:${T.muted};font-weight:500;display:flex;align-items:center;gap:${px(16, s)}}
-  .meta.strong{color:#dbe2ef;font-weight:600}
-  .flash{font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:${px(20, s)}}
-  .pill{display:inline-flex;align-items:center;background:#fff}
-  .upvote{display:flex;align-items:stretch;background:#fff;overflow:hidden;width:100%;
-    max-width:${px(880, s)}}
-  .upvote-main{flex:1;display:flex;align-items:center}
-  .upvote-count{background:${T.tint};display:flex;flex-direction:column;
-    align-items:center;justify-content:center}
-  .ph-mark{display:block;flex:none}
+  /* A fine grid, fading out from the centre: structure without noise. */
+  .grid{position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size:${u(64)} ${u(64)}; background-position:center center;
+    -webkit-mask-image:radial-gradient(ellipse 62% 58% at ${glowAt}, #000 10%, transparent 78%);
+            mask-image:radial-gradient(ellipse 62% 58% at ${glowAt}, #000 10%, transparent 78%)}
+  .grain{position:absolute;inset:0;pointer-events:none;background-image:${NOISE};
+    background-size:${u(160)} ${u(160)};opacity:.06;mix-blend-mode:overlay}
+
+  .frame{position:relative;height:100%;
+    ${split
+    ? `display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;
+       column-gap:${u(72)};padding:${u(88)} ${u(104)};`
+    : `display:flex;flex-direction:column;align-items:center;text-align:center;
+       padding:${padY ? `${padY[0]}px ${u(80)} ${padY[1]}px` : `${u(84)} ${u(80)}`};`}
+  }
+  .lockup{display:flex;align-items:center;gap:${u(16)};
+    ${split ? 'grid-column:1;grid-row:1;' : ''}}
+  .lockup .mark{width:${u(56)};height:${u(56)};flex:none;display:block}
+  .lockup .mark svg,.lockup .mark img{width:100%;height:100%;display:block;border-radius:${u(13)}}
+  .lockup .name{font-size:${u(34)};font-weight:700;letter-spacing:-.02em}
+
+  .body{display:flex;flex-direction:column;justify-content:center;
+    ${split ? 'grid-column:1;grid-row:2;align-items:flex-start;' : 'flex:1;align-items:center;'}}
+  .status{display:inline-flex;align-items:center;gap:${u(12)};
+    padding:${u(10)} ${u(20)} ${u(10)} ${u(16)};border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    font-size:${u(19)};font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:rgba(255,255,255,.9);margin-bottom:${u(30)}}
+  .status i{width:${u(10)};height:${u(10)};border-radius:50%;background:${PH.coral};
+    box-shadow:0 0 0 ${u(5)} rgba(255,97,84,.22),0 0 ${u(16)} rgba(255,97,84,.9)}
+  .headline{font-size:${u(split ? 80 : 84)};font-weight:800;line-height:1.05;
+    letter-spacing:-.03em;text-wrap:balance;max-width:${u(split ? 620 : 780)}}
+  .headline .hl{color:${PH.coral}}
+  .sub{font-size:${u(28)};font-weight:400;line-height:1.4;color:rgba(255,255,255,.64);text-wrap:balance;
+    margin-top:${u(20)};max-width:${u(760)}}
+
+  .hero{display:flex;justify-content:center;
+    ${split ? 'grid-column:2;grid-row:1/4;align-items:center;' : `margin-top:${u(56)};`}}
+  .ph{display:flex;align-items:stretch;height:${u(150)};width:${u(700)};
+    max-width:100%;background:#fff;border-radius:${u(22)};overflow:hidden;
+    box-shadow:0 0 0 1px rgba(255,255,255,.10),0 ${u(30)} ${u(70)} ${u(-8)} rgba(0,0,0,.7),
+      0 0 ${u(120)} ${F.glowSoft}}
+  .ph-left{flex:1;display:flex;align-items:center;gap:${u(20)};padding:0 ${u(34)}}
+  .ph-mark{width:${u(78)};height:${u(78)};flex:none;display:block}
   .ph-mark svg{width:100%;height:100%;display:block}
-  .split{display:flex;align-items:stretch;overflow:hidden;width:100%;max-width:${px(940, s)}}
-  .split-a,.split-b{flex:1;display:flex;align-items:center;justify-content:center}
-  .split-b{background:#fff}
-  .ring{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;
-    border:${px(3, s)} solid rgba(255,255,255,.75)}
-  .ring i{display:block}
-  .ring svg{width:100%;height:100%}
+  .ph-text{display:flex;flex-direction:column;align-items:flex-start;gap:${u(6)};text-align:left}
+  .ph-label{font-size:${u(15)};font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:${PH.label}}
+  .ph-name{font-size:${u(42)};font-weight:800;letter-spacing:-.025em;line-height:1;color:${PH.ink}}
+  .ph-right{width:${u(168)};flex:none;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:${u(8)};background:${PH.tint};border-left:1px solid ${PH.tintLine}}
+  .ph-tri{width:${u(30)};height:${u(26)};display:block}
+  .ph-tri svg{width:100%;height:100%;display:block}
+  .ph-count{font-size:${u(42)};font-weight:800;letter-spacing:-.02em;line-height:1;color:${PH.ink}}
+  .ph-month{font-size:${u(17)};font-weight:700;letter-spacing:.16em;color:${PH.coral};line-height:1}
+  .ph-day{font-size:${u(48)};font-weight:800;letter-spacing:-.02em;line-height:1;color:${PH.ink}}
+
+  .foot{font-size:${u(22)};font-weight:500;letter-spacing:.01em;color:rgba(255,255,255,.5);
+    ${split ? 'grid-column:1;grid-row:3;' : ''}}
 </style></head><body>
 <div id="banner">
-  ${decor(s, { confetti: Boolean(v.confetti) })}
-  <div class="content">
-    <i class="top-arrow">${ICON.arrow}</i>
-    ${v.caption ? `<p class="caption">${v.caption}</p>` : ''}
-    ${v.body}
+  <div class="grid"></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <div class="lockup"><span class="mark">${logoTag(cfg)}</span><span class="name">${esc(cfg.name)}</span></div>
+    <div class="body">
+      <span class="status"><i></i>${esc(m.status)}</span>
+      <h1 class="headline">${mark(m.headline)}</h1>
+      ${m.sub ? `<p class="sub">${esc(m.sub)}</p>` : ''}
+      ${split ? '' : `<div class="hero">${badge()}</div>`}
+    </div>
+    ${split ? `<div class="hero">${badge()}</div>` : ''}
+    <p class="foot">${esc(cfg.link)}</p>
   </div>
 </div></body></html>`;
+
+  function badge() {
+    return `<div class="ph">
+      <div class="ph-left"><i class="ph-mark">${PH_MARK}</i>
+        <div class="ph-text"><span class="ph-label">${esc(m.badge.label)}</span>
+          <span class="ph-name">Product Hunt</span></div></div>
+      ${right}
+    </div>`;
+  }
 }
 
 /* ──────────────────────────────── rendering ─────────────────────────────── */
@@ -380,52 +315,30 @@ const argOf = (flag, fallback) => {
   return i === -1 ? fallback : args[i + 1];
 };
 
-const cfg = { ...CONFIG, ...(argOf('--config') ? JSON.parse(fs.readFileSync(argOf('--config'), 'utf8')) : {}) };
-const OUT = path.resolve(argOf('--out', path.join(HERE, 'samples')));
+const fromFile = argOf('--config') ? JSON.parse(fs.readFileSync(argOf('--config'), 'utf8')) : {};
+const cfg = { ...CONFIG, ...fromFile, headlines: { ...CONFIG.headlines, ...(fromFile.headlines ?? {}) } };
+const OUT = path.resolve(argOf('--out', path.join(HERE, 'out')));
 const only = argOf('--only');
-// Half-size JPEGs of the squares, for putting the set on a web page.
-const previews = args.includes('--previews') ? path.resolve(argOf('--previews-out', OUT)) : null;
 
 fs.mkdirSync(OUT, { recursive: true });
-if (previews) fs.mkdirSync(previews, { recursive: true });
 
 const browser = await chromium.launch();
 const written = [];
 
-for (const variant of Object.keys(VARIANTS)) {
-  if (only && only !== variant) continue;
+for (const moment of Object.keys(MOMENTS)) {
+  if (only && only !== moment) continue;
   for (const [shapeName, shape] of Object.entries(SHAPES)) {
-    const page = await browser.newPage({
-      viewport: { width: shape.w, height: shape.h },
-      deviceScaleFactor: 1,
-    });
-    await page.setContent(html(cfg, variant, shapeName), { waitUntil: 'load' });
-    // Give the webfont a moment; fall back silently if there is no network.
+    const page = await browser.newPage({ viewport: { width: shape.w, height: shape.h } });
+    await page.setContent(html(cfg, moment, shapeName), { waitUntil: 'networkidle' });
+    // Never shoot mid font-swap: a fallback face ships unnoticed.
     await page.evaluate(() => document.fonts.ready).catch(() => {});
-    const file = path.join(OUT, `social-${variant}-${shapeName}.png`);
+    const file = path.join(OUT, `social-${moment}-${shapeName}.png`);
     await page.locator('#banner').screenshot({ path: file });
     written.push(file);
     await page.close();
-
-    // A half-size JPEG of the square, light enough to put on a web page.
-    if (previews && shapeName === '1x1') {
-      const small = await browser.newPage({
-        viewport: { width: shape.w, height: shape.h },
-        deviceScaleFactor: 0.5,
-      });
-      await small.setContent(html(cfg, variant, shapeName), { waitUntil: 'load' });
-      await small.evaluate(() => document.fonts.ready).catch(() => {});
-      const thumb = path.join(previews, `preview-${variant}.jpg`);
-      await small.locator('#banner').screenshot({ path: thumb, type: 'jpeg', quality: 82 });
-      written.push(thumb);
-      await small.close();
-    }
   }
 }
 
 await browser.close();
-
-for (const f of written) {
-  console.log(`${path.basename(f).padEnd(34)} ${(fs.statSync(f).size / 1024).toFixed(0)} KB`);
-}
+for (const f of written) console.log(`${path.basename(f).padEnd(32)} ${(fs.statSync(f).size / 1024).toFixed(0)} KB`);
 console.log(`\n${written.length} banners in ${OUT}`);
