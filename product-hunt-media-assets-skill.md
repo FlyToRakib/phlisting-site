@@ -1,18 +1,18 @@
 ---
 name: product-hunt-media-assets
-description: Produce every image a Product Hunt launch of any product needs — the required 240x240 square logo, the 1270x760 gallery images, the video and demo links, and the two social share banners ("launching soon" and "we're live, upvote it") in 16:9, square and vertical. Use when preparing, regenerating or checking Product Hunt launch media, when asked what size a Product Hunt logo, thumbnail, screenshot, gallery image or launch-day share banner has to be, or when a launch needs its screenshots or promo graphics made.
+description: Produce every image a Product Hunt launch of any product needs — the required 240x240 square logo, the 1270x760 gallery images, the video and demo links, and the three launch banners (coming soon, live now, day rank) in square, landscape and vertical, built on a specified Product Hunt design system rather than improvised. Use when preparing, regenerating or checking Product Hunt launch media, when asked what size a Product Hunt logo, thumbnail, screenshot, gallery image or launch-day share banner has to be, or when a launch needs its screenshots, promo graphics or upvote banners made.
 ---
 
 # Product Hunt Media Assets Skill
 
 **Reusable workflow for producing the logo, the gallery images, the video
-and demo links, and the two launch-day share banners — for any product.**
+and demo links, and the three launch banners — for any product.**
 
 > **Purpose:** media only. This skill covers the pictures: the square logo,
-> the gallery images, the two link fields beside them, and the two social
-> share banners that carry the launch off Product Hunt — *launching soon*
-> and *we're live, upvote it*. It does not write the name, tagline,
-> description, launch tags or the maker comment.
+> the gallery images, the two link fields beside them, and the three launch
+> banners that carry the launch off Product Hunt — *coming soon*, *live now*
+> and *day rank*. It does not write the name, tagline, description, launch
+> tags or the maker comment.
 >
 > **Important:** this is a process, not a template pack. Never carry a
 > headline, a claim, a screenshot, a metric or a brand colour over from
@@ -54,8 +54,8 @@ Facts worth knowing before you design anything:
 - Product Hunt's own "make it stand out" list asks for **3 or more images**
   and **a video or a demo**. Required gets you live; this gets you read.
 - These numbers move. Re-check §11 before a launch you care about.
-- The two **social share banners** are not Product Hunt fields and nothing
-  above applies to them. Their sizes and rules are in §6.
+- The three **launch banners** are not Product Hunt fields and nothing above
+  applies to them. Their sizes, palette and full design system are in §6.
 
 ### 1.1 Inputs this skill needs before it can start
 
@@ -70,9 +70,9 @@ Ask for whatever is missing, and do not invent any of it:
 5. Whether anything in the product is beta, paid, planned or waitlisted.
 6. Safe demo data: fictional names, fictional companies, fictional numbers.
 7. Whether light or dark is the product's primary appearance.
-8. For the share banners: the launch date if it is fixed, the upcoming-page
-   link, and the launch link — or a clear note that one of them does not
-   exist yet, so no banner goes out carrying a dead URL.
+8. For the launch banners: the launch date and time if they are fixed, the
+   upcoming-page link, and the launch link — or a clear note that one of them
+   does not exist yet, so no banner goes out carrying a dead URL.
 
 ---
 
@@ -101,6 +101,11 @@ Ask for whatever is missing, and do not invent any of it:
    nobody can rebuild when the UI changes.
 8. **Say what is unverified.** Anything you could not confirm gets labelled
    *Needs confirmation* and goes to the maker as a question, not a guess.
+9. **Follow the design system, do not improvise one.** §6 specifies the
+   canvas, the palette, the layer order and every component down to the
+   shadow. Taste is for what goes on the banner, not for whether it has
+   depth. A flat rectangle with a logo centred on it is a failed asset, not
+   a minimal one.
 
 ---
 
@@ -182,6 +187,31 @@ A set of numbers that works, if you need somewhere to start:
 | UI panel | max 1142 px wide, corner radius 14 px, 1 px border, soft shadow |
 | Panel offset | bleed the panel off one edge instead of shrinking it, when the UI is dense |
 
+### 4.3 The gallery's visual system
+
+A screenshot pasted on a grey rectangle is not a gallery slide. Use the same
+lit canvas as the launch banners in §6, so the gallery, the banners and the
+launch read as one piece of work:
+
+- **Background**: the §6.3 canvas, with the glow radii scaled to 1270 × 760.
+  Where the product is light rather than dark, invert it — `#F6F7F9` base,
+  one soft accent glow top-left, one cool grey bottom-right — and keep the
+  same geometry.
+- **Grain and vignette**: both, at the same strengths. A 1270 × 760 flat fill
+  bands on a phone exactly like a banner does.
+- **Headline**: the same gradient display treatment, at 56 px, one line.
+- **The UI panel** is the subject, so give it the full lift:
+  `border-radius: 14px`, a 1 px border at 8% white, and
+  `box-shadow: 0 28px 60px rgba(0,0,0,.45)`.
+- **One ornament per slide at most** — a single spark near a corner, or the
+  faint ghost icon behind the panel. Decoration in the gallery competes with
+  the product; on a banner it does the carrying.
+- **Slide numbers**: a small `02 / 06` in the top-right corner in `muted`
+  gives the set a spine and tells a reader there is more to swipe.
+
+The one rule that outranks the rest: **the screenshot keeps its real pixels.**
+The design happens around the capture, never on top of it.
+
 ---
 
 ## 5. How to actually produce them
@@ -258,6 +288,13 @@ await browser.close();
 Keep the same script honest about its output — re-running it must overwrite
 the same filenames, never accumulate `final-v3-new.png`.
 
+The launch banners in §6 are produced the same way, and a working
+implementation of them ships beside this file as **`banner.js`**: change the
+four values in its `CONFIG` — name, accent, mark, URL — and it writes all
+nine banners. Read it before building your own; it is the design system in
+executable form, and it already solves the parts that are easy to get wrong
+(the font swap, the one-line headline, ornaments colliding with type).
+
 ### 5.1 Filenames to deliver
 
 ```
@@ -269,139 +306,219 @@ assets/
   gallery-04-difference-1270x760.png
   gallery-05-control-1270x760.png
   gallery-06-start-1270x760.png
-  social-coming-soon-16x9.png
   social-coming-soon-1x1.png
-  social-live-16x9.png
+  social-coming-soon-16x9.png
   social-live-1x1.png
+  social-live-16x9.png
+  social-rank-1x1.png
+  social-rank-16x9.png
   MEDIA-MANIFEST.md
 ```
 
 The number prefix is the upload order, and the upload order is the story
 order. Do not shuffle them at the last minute. The `social-*` files are the
-share banners from §6; add `-9x16` versions of either when the launch needs
-stories.
+launch banners from §6; add `-9x16` versions of any of them when the launch
+needs stories.
 
 ---
 
-## 6. The two social share banners
+## 6. The launch banners
 
-Two pictures that are not Product Hunt fields and are never uploaded to the
-launch page: one before the day, one on the day. They go on X, LinkedIn,
-Instagram, Slack, Discord and in email, and they are what most people will
-actually see.
+Three pictures that are not Product Hunt fields and are never uploaded to the
+launch page. They go on X, LinkedIn, Instagram, Slack, Discord and in email,
+and they are what most people will actually see of the launch.
 
 | Banner | When it posts | Its one job |
 |---|---|---|
-| **A — Coming soon** | the week before, up to launch eve | make people want to be told the moment it is live |
-| **B — We are live** | launch morning, re-shared through the day | make the upvote the obvious next click |
+| **Coming soon** | the week before, up to launch eve | make people want to be told the moment it is live |
+| **Live now** | launch morning, re-shared through the day | make the upvote the obvious next click |
+| **Day rank** | once the result is in | thank the people who voted, and ask the next ones |
+
+These are **not** minimal posters with a logo on a flat colour. A launch
+banner competes in a timeline against everything else a person is scrolling
+past, and a flat one loses. It needs depth, a lit background, display type
+with a gradient through it, the Product Hunt widget everybody recognises, and
+a decorative layer underneath that gives the composition somewhere to breathe.
+What follows is that design, specified tightly enough to rebuild for any
+product without inventing anything.
+
+A runnable reference implementation ships beside this file as `banner.js`:
+one config object at the top, nine PNGs out (three moments × three shapes).
 
 ### 6.1 Sizes
 
 | Shape | Pixels | Where it goes | Required? |
 |---|---|---|---|
-| **16:9 master** | **1600 × 900** | X, LinkedIn, Slack, Discord, email, blog | **Yes — both banners** |
-| Link preview | 1200 × 630 | `og:image` / `twitter:image` on your own page | If the banner is also the link preview |
-| Square | 1080 × 1080 | Instagram and LinkedIn feed | Optional |
+| **Square master** | **1080 × 1080** | Instagram, LinkedIn, the one most people repost | **Yes** |
+| Landscape | 1600 × 900 | X, Slack, Discord, email, blog, `og:image` | **Yes** |
 | Vertical | 1080 × 1920 | Stories, Reels, Shorts | Optional |
 
-- Export PNG. JPG at quality 90 only if a file has to come under 1 MB.
-- Lay out the 16:9 first, then **re-lay** the other shapes. Never crop one
-  shape out of another: the type ends up the wrong size and the screenshot
-  gets sliced in half.
-- Keep everything that matters inside the **centre 1200 × 628** of the 16:9
-  master. Timelines crop the edges, and some apps drop an avatar over the
+- Export PNG. JPG at quality 90 only if a file must come under 1 MB.
+- **Lay each shape out. Never crop one out of another.** Crop a square from a
+  landscape and the type lands at the wrong size and the widget gets sliced.
+  The reference implementation scales every length from the square master and
+  re-flows the landscape into two columns, which is the cheap way to do this
+  properly.
+- On the landscape, keep everything that matters inside the centre
+  1200 × 628: timelines crop the edges and some apps drop an avatar over the
   bottom-left corner.
 
-### 6.2 What goes on each one
+### 6.2 The palette
 
-Bold, modern, and almost empty. One sentence, one image, one ask. If a
-reader has to work out what they are looking at, the banner has failed.
+Product Hunt's colours carry the banner; the product supplies exactly one
+accent. These are sampled values, not approximations of a memory of them.
 
-**Banner A — coming soon**
+| Token | Value | What it is for |
+|---|---|---|
+| `canvas-0` | **#00072E** | deepest navy, the corners |
+| `canvas-1` | **#000A34** | base navy, most of the field |
+| `canvas-2` | **#000930** | the third stop, so the gradient is not symmetrical |
+| `glow-indigo` | **rgb(20, 26, 122)** | the top-left light |
+| `glow-royal` | **rgb(10, 58, 143)** | the bottom-right light |
+| `glow-core` | **rgb(12, 22, 86)** | a soft lift behind the content |
+| `coral` | **#FF6154** | Product Hunt's orange: the widget, the gradient, one rule |
+| `coral-deep` | **#E8412F** | the far end of the headline gradient |
+| `tint` | **#FFF1EF** | the upvote panel behind the count |
+| `ink` | **#0F1424** | text on white cards |
+| `muted` | **#A1AAB7** | captions and dates |
+| `accent` | **the product's own** | its wordmark, and the "Live now" flash. Nothing else. |
 
-- The product icon — the same mark as the 240 × 240 logo, set large.
-- The product name, big.
-- **Launching soon on Product Hunt**, and the date if it is fixed.
-- One line of what the product does. Seven words or fewer.
-- One screenshot, bled off the right or bottom edge. Straight, never tilted.
-- Optional: *Get notified*, with the short link to the upcoming page.
-- Nothing else. No feature list, no team photo, no logos of the tools you
-  built it with, no countdown clock that will be wrong by the time it is
-  seen.
+If the product's own accent is itself a coral or red, let it be — the pill and
+the widget will simply agree. If it is a colour that fights coral (a hot pink,
+an orange), use the product's darker shade for the wordmark and leave every
+coral element to Product Hunt.
 
-**Banner B — we are live**
+### 6.3 The canvas
 
-- **We're live on Product Hunt** as the headline, in the heaviest weight on
-  the image.
-- The product name and the same one-line promise as banner A.
-- The ask, said plainly: **Upvote it**, with the short launch link beneath.
-- The same icon and the same screenshot treatment as A, so the two read as
-  a pair rather than as two designs.
-- A Product Hunt badge only if it is **the official one from your own
-  launch page, used unmodified**. Never draw your own.
+Deep navy lit from two corners, grained, then vignetted. Every number here is
+in square-master pixels; scale them with the shape.
 
-Claim "#1 Product of the Day" only once you have actually won it, and then
-on a third banner — not on this one, written in advance and hoping.
+```css
+background:
+  radial-gradient(1250px 980px at  6% 16%, rgba(20, 26, 122, .58), transparent 62%),
+  radial-gradient(1150px 950px at 94% 90%, rgba(10, 58, 143, .60), transparent 60%),
+  radial-gradient( 980px 760px at 50% 46%, rgba(12, 22,  86, .50), transparent 72%),
+  linear-gradient(162deg, #000A34 0%, #00072E 56%, #000930 100%);
+```
 
-### 6.3 The look
+Then, in this order and nothing out of it:
 
-A clean Product Hunt theme, used with restraint:
+1. **Grain** — an SVG `feTurbulence` tile at **5% opacity**, `mix-blend-mode:
+   overlay`. Skip it and a field this large bands visibly on a phone.
+2. **Vignette** — `radial-gradient(125% 125% at 50% 48%, transparent 52%,
+   rgba(0,0,0,.52))`. It is what makes the centre feel lit rather than flat.
+3. **Ghost layer** — two or three large outlined icons (a thumbs-up reads
+   instantly) at **4–5% white-blue**, 150–240 px, rotated 6–14°, bleeding off
+   the bottom corners. Outlined, never filled: filled reads as a sticker.
+4. **Sparks and hearts** — a 4-point star at 60 px with a soft white glow, a
+   smaller coral one beside it, one faint star on the opposite side. Two or
+   three hearts, one coral, one white.
+5. **The heart trail** — a tapered coral-to-maroon teardrop, about 48 × 138,
+   rotated 14° and squashed to 86% width, fading to nothing at its tail, with
+   a white heart riding its tip. This is the one flourish that makes the set
+   look authored rather than generated.
+6. **Confetti**, on the coming-soon and day-rank banners only — five 7 px
+   streamers, 86–150 px long, in blue, amber, violet, green and orange.
 
-| Role | Colour |
-|---|---|
-| Accent — **one** element only | **#FF6154** (Product Hunt orange) |
-| Ink, headline | **#21293C** |
-| Canvas | **#FFFFFF**, or **#F6F7F9** for a softer card |
-| Dark variant | canvas **#0C0E12**, ink **#E8EBF0** |
+**Decoration never touches type.** Keep every ornament in the outer 15% of
+the frame or in a gap between blocks. A sparkle on a headline is a defect, not
+a decoration. Confetti belongs in the top corners — inside `x < 12%` or
+`x > 86%` — never across the middle.
 
-*(These are the values this repository's own site uses for a Product Hunt
-theme. If an exact brand match matters, take the current colours from
-Product Hunt's own brand page rather than from here.)*
+### 6.4 The components
 
-- Orange is the accent, never the background. **One** orange thing per
-  banner: the badge, the button, or the underline — not all three.
-- One typeface, two weights: headline at 700, everything else at 400.
-- Both banners share one layout. Only the headline, the ask and the badge
-  change between them.
-- No gradient mesh, no drop shadow on type, no emoji in the headline, no
-  confetti, no stock rocket.
+**Display headline** — the one thing that carries the banner.
 
-Geometry for the 1600 × 900 master:
+```css
+font-weight: 800;
+letter-spacing: -.035em;
+line-height: 1.02;
+background: linear-gradient(97deg, #FFFFFF 0%, #FFE4DE 34%, #FF6154 74%, #E8412F 100%);
+-webkit-background-clip: text; background-clip: text; color: transparent;
+```
 
-| Element | Value |
-|---|---|
-| Safe margin | 80 px |
-| Headline | 84 px / 1.05, weight 700, letter-spacing −0.03em |
-| Supporting line | 34 px / 1.4, muted |
-| Product icon | 96 × 96 px, corner radius 22 |
-| Ask or link line | 30 px, weight 600 |
-| Screenshot panel | 820–900 px wide, radius 16, 1 px border, soft shadow, bled off one edge |
+Sizes on the square master: 150 px for a two-word rank line, 97–104 px for a
+sentence. **Set it `white-space: nowrap` and size it to fit on one line.** A
+display headline that wraps loses all of its force.
 
-For the 1:1 and 9:16 versions: stack it — icon and headline on top, the
-screenshot below, the ask last. Headline 72 px at 1080 × 1080, 80 px at
-1080 × 1920.
+**Product pill** — white, `border-radius: 999px`, height 132, padding 0 52,
+gap 24, the product mark at 60 and its name at 60/700 in the product's accent.
+Two shadows: `0 9px 0 rgba(104,26,20,.85)` for the offset lip, and
+`0 30px 60px rgba(0,0,0,.45)` for the lift off the canvas.
 
-### 6.4 Producing them
+**The Product Hunt upvote widget** — the shape every reader recognises.
 
-Same method as §5 — one HTML template, composed at the exact pixel size and
-screenshotted by the element, so the whole set rebuilds from one command:
+- White card, radius 26, height 212, max width 880, shadow `0 34px 70px
+  rgba(0,0,0,.42)`.
+- Left, filling the space: the coral Product Hunt disc at 96, then
+  **Product Hunt** at 58/800 in `ink`.
+- Right, a 250-wide panel in `tint`: a coral triangle, 62 wide and 34 tall,
+  above the count at 62/800 in `ink`.
+- **The count is the real one.** No number before the launch has votes — show
+  three dots instead. Never invent, round up or pre-write it.
+- Where Product Hunt gives you an official embed or badge for your launch,
+  prefer that over a drawn one.
+
+**Split card**, for the coming-soon banner — one row, radius 26, height 236:
+the product's URL on its own accent with an outlined arrow ring, Product Hunt
+on white beside it.
+
+**Caption** 56/600 in `#DBE2EF`. **Sub-line** 66/500 in `#E7ECF6`.
+**Meta** 50/500 in `muted`. **Rule** a 74–100 × 6–7 coral bar, radius 999.
+**Flash** ("Live Now") 96/800 in the product accent with the broadcast mark
+beside it.
+
+**The down arrow** at the top, 92 px in `#2F3C6B`: put it *in the layout* as
+the first child, never absolutely positioned. Positioned absolutely it lands
+on the caption in whichever shape you did not check.
+
+### 6.5 The three banners
+
+Content is almost nothing. One caption, one headline, one widget, one ask.
+
+**Coming soon** — product pill, `Live soon on` with the broadcast mark, the
+split card carrying the site and Product Hunt, a coral rule, then the date and
+the time with a clock. Confetti on. No vote count: there are none yet.
+
+**Live now** — caption `Show your love for`, the product pill, `Give an Upvote
+on`, a coral rule, the upvote widget with the real count, and `Live Now` in
+the product's accent.
+
+**Day rank** — caption `Thank You, We Made It!`, `Day Rank #N` as the display
+line, the widget with the final count, `Vote for Us to Go #1` as the sub-line,
+and the product pill, smaller, at the foot. Confetti on.
+
+Claim a rank only once Product Hunt has given it, and claim "#1 Product of the
+Day" only if you actually won it.
+
+### 6.6 Type
+
+A geometric sans with a true 800 weight — Poppins, Outfit, Gilroy or the
+product's own display face. Load it as a webfont and wait for
+`document.fonts.ready` before the screenshot; a banner rendered mid-swap ships
+with the wrong face and nobody notices until it is posted.
+
+### 6.7 Producing them
+
+Same method as §5: compose in HTML and CSS at the exact pixel size, screenshot
+the element, never the viewport. One command rebuilds all nine files.
 
 ```js
-const SHAPES = [
-  { name: '16x9', w: 1600, h: 900 },
-  { name: '1x1',  w: 1080, h: 1080 },
-  { name: '9x16', w: 1080, h: 1920 },
-];
-
-for (const kind of ['coming-soon', 'live']) {
-  for (const shape of SHAPES) {
+for (const moment of ['coming-soon', 'live', 'rank']) {
+  for (const [name, shape] of Object.entries(SHAPES)) {
     const page = await browser.newPage({ viewport: { width: shape.w, height: shape.h } });
-    await page.setContent(banner(kind, shape));   // one template, three layouts
-    await page.locator('#banner').screenshot({ path: `${OUT}/social-${kind}-${shape.name}.png` });
+    await page.setContent(banner(config, moment, name));   // one template, three layouts
+    await page.evaluate(() => document.fonts.ready);       // never shoot mid font-swap
+    await page.locator('#banner').screenshot({ path: `${OUT}/social-${moment}-${name}.png` });
     await page.close();
   }
 }
 ```
+
+Adapting it to a product is four values: its name, its accent, its mark, and
+its URL. Everything else in the system is Product Hunt's and stays put —
+which is exactly why a set made this way looks consistent from one launch to
+the next.
 
 ---
 
@@ -430,8 +547,8 @@ Dimensions and files
 - [ ] No SVG anywhere. No PDF. No 0-byte or truncated file.
 - [ ] At least 1 gallery image, 3 or more if you want the strong page.
 - [ ] 8 gallery images or fewer.
-- [ ] Both share banners exist at 1600 × 900, plus any extra shape you
-      promised, each laid out rather than cropped from another.
+- [ ] Each banner exists at 1080 × 1080 and 1600 × 900, laid out rather than
+      cropped from another, with the vertical where stories are planned.
 
 Content
 
@@ -444,8 +561,11 @@ Content
       ratings. Any Product Hunt badge is the official one, unmodified, and
       no award is claimed that has not been won.
 - [ ] Slide 1 makes sense entirely on its own.
-- [ ] The two banners read as a pair: one layout, one type scale, one
-      accent — only the headline and the ask differ.
+- [ ] The banners read as one set: same canvas, same type scale, same widget
+      — only the headline, the ask and the count differ.
+- [ ] No ornament touches type, and no confetti crosses the middle.
+- [ ] Every display headline sits on one line, in every shape.
+- [ ] The vote count and the rank are the real ones, or absent.
 - [ ] The live banner's link opens the launch page in a signed-out window,
       and the coming-soon banner carries no link that is still a 404.
 
@@ -474,7 +594,7 @@ Rebuildability
 | **Add images** (launch media) | `gallery-01…` through `gallery-06…`, **in that order** |
 | **Add video** | the video link |
 | **Add demo** | the demo link |
-| *(nowhere — they are for posting)* | `social-coming-soon-*`, `social-live-*` |
+| *(nowhere — they are for posting)* | `social-coming-soon-*`, `social-live-*`, `social-rank-*` |
 
 Product Hunt will not let a launch be scheduled until the logo and at least
 one gallery image are in place, along with the name, tagline, description,
